@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dying Rivers Map</title>
+<meta name="claude:search" content="Dying Rivers Map is an interactive geographical research interface for the river network of Bangladesh. It shows a pan-and-zoom national basemap with a river search field and a reserved panel for selected-river information. Styled as a restrained, professional GIS research platform, similar to an atlas or web-mapping viewer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.js"></script>
+<style>
+:root{
+  --bg:#f3f2ee; --surface:#fbfaf7; --ink:#1c2a31; --muted:#5f6d73; --line:#d9d6cd;
+  --accent:#1f5f6b; --accent-ink:#ffffff; --warn-bg:#f6ecd6; --warn-ink:#6b4e10;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#12191d; --surface:#192227; --ink:#e6ebec; --muted:#93a1a7; --line:#2b383e;
+    --accent:#5fb3c2; --accent-ink:#0d1a1e; --warn-bg:#3a3118; --warn-ink:#ecd9a0; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#12191d; --surface:#192227; --ink:#e6ebec; --muted:#93a1a7; --line:#2b383e;
+  --accent:#5fb3c2; --accent-ink:#0d1a1e; --warn-bg:#3a3118; --warn-ink:#ecd9a0; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+html,body,#root{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14px}
+.app{height:100%;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:20px;padding:10px 20px;background:var(--surface);border-bottom:1px solid var(--line);flex:none}
+.brand{display:flex;align-items:baseline;gap:10px;white-space:nowrap}
+.brand h1{font-size:18px;font-weight:600;margin:0;letter-spacing:.01em}
+.brand span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.search{flex:1;max-width:620px;margin:0 auto;position:relative}
+.search input{width:100%;height:42px;padding:0 14px 0 40px;font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;outline:none}
+.search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+.search svg{position:absolute;left:13px;top:12px;width:18px;height:18px;stroke:var(--muted);fill:none;stroke-width:2}
+.hint{position:absolute;top:48px;left:0;right:0;z-index:5;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;color:var(--muted);font-size:13px;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.spacer{width:150px;flex:none}
+main{flex:1;min-height:0;display:flex}
+.mapwrap{flex:1;position:relative;min-width:0;background:#dfe5e6}
+#map{position:absolute;inset:0}
+.maplibregl-map{overflow:hidden;position:relative;-webkit-tap-highlight-color:rgba(0,0,0,0)}
+.maplibregl-canvas{position:absolute;left:0;top:0}
+.maplibregl-canvas-container.maplibregl-interactive{cursor:grab;user-select:none}
+.maplibregl-canvas-container.maplibregl-interactive:active{cursor:grabbing}
+.maplibregl-canvas-container.maplibregl-touch-zoom-rotate,.maplibregl-canvas-container.maplibregl-touch-drag-pan{touch-action:pan-x pan-y}
+.maplibregl-canary{background-color:salmon}
+.ctrls{position:absolute;top:14px;right:14px;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden;z-index:2}
+.ctrls button{width:36px;height:36px;border:0;background:none;color:var(--ink);font:500 18px/1 "IBM Plex Sans",sans-serif;cursor:pointer}
+.ctrls button+button{border-top:1px solid var(--line)}
+.ctrls button:hover{background:var(--bg)}
+.status{position:absolute;left:14px;bottom:34px;z-index:2;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 10px;font:12px "IBM Plex Mono",ui-monospace,monospace;color:var(--muted)}
+.credit{position:absolute;right:0;bottom:0;z-index:2;background:color-mix(in srgb,var(--surface) 85%,transparent);padding:3px 8px;font-size:11px;color:var(--muted)}
+.credit a{color:inherit}
+.banner{position:absolute;top:14px;left:14px;right:70px;max-width:520px;z-index:3;background:var(--warn-bg);color:var(--warn-ink);border-radius:6px;padding:10px 14px;font-size:13px;line-height:1.45}
+aside{width:340px;flex:none;background:var(--surface);border-left:1px solid var(--line);padding:20px;overflow:auto}
+aside .eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:0 0 14px}
+aside h2{font-size:17px;font-weight:600;margin:0 0 8px}
+aside p{margin:0 0 14px;color:var(--muted);line-height:1.5}
+.fields{border-top:1px solid var(--line);margin-top:6px}
+.field{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+.field span:first-child{color:var(--muted)}
+.field span:last-child{color:var(--muted);font-family:"IBM Plex Mono",ui-monospace,monospace}
+@media (max-width:900px){
+  header{flex-wrap:wrap;gap:10px;padding:10px 14px}
+  .spacer{display:none}
+  .search{order:3;flex-basis:100%;max-width:none}
+  main{flex-direction:column}
+  aside{width:auto;height:34%;border-left:0;border-top:1px solid var(--line);padding:14px 16px}
+  .status{bottom:30px}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(function(){
+  var h = React.createElement, useState = React.useState, useEffect = React.useEffect, useRef = React.useRef;
+  var STYLE = "https://tiles.openfreemap.org/styles/liberty";
+  var BD_BOUNDS = [[88.0, 20.55], [92.7, 26.65]];
+  var FIELDS = ["Type", "Length", "Basin", "Districts crossed", "Condition", "Source"];
+
+  function App(){
+    var mapEl = useRef(null), mapRef = useRef(null);
+    var q = useState(""), query = q[0], setQuery = q[1];
+    var s = useState("loading"), status = s[0], setStatus = s[1];
+    var c = useState(null), cursor = c[0], setCursor = c[1];
+    var z = useState(6), zoom = z[0], setZoom = z[1];
+
+    useEffect(function(){
+      var map;
+      try {
+        map = new maplibregl.Map({
+          container: mapEl.current, style: STYLE,
+          bounds: BD_BOUNDS, fitBoundsOptions: { padding: 24 },
+          maxBounds: [[84, 17], [97, 30]], minZoom: 4.5, attributionControl: false
+        });
+      } catch (e) { setStatus("error"); return; }
+      mapRef.current = map;
+      var timer = setTimeout(function(){ setStatus(function(v){ return v === "loading" ? "error" : v; }); }, 12000);
+      map.on("load", function(){ clearTimeout(timer); setStatus("ready"); });
+      map.on("error", function(ev){
+        var m = ev && ev.error && ev.error.message ? ev.error.message : "";
+        if (/style|fetch|Failed|NetworkError/i.test(m)) setStatus(function(v){ return v === "ready" ? v : "error"; });
+      });
+      map.on("mousemove", function(ev){ setCursor(ev.lngLat); });
+      map.on("mouseout", function(){ setCursor(null); });
+      map.on("zoom", function(){ setZoom(map.getZoom()); });
+      var ro = new ResizeObserver(function(){ map.resize(); });
+      ro.observe(mapEl.current);
+      return function(){ clearTimeout(timer); ro.disconnect(); map.remove(); };
+    }, []);
+
+    function reset(){ mapRef.current && mapRef.current.fitBounds(BD_BOUNDS, { padding: 24, duration: 700 }); }
+    function zoomBy(d){ var m = mapRef.current; if (m) { d > 0 ? m.zoomIn() : m.zoomOut(); } }
+
+    var coords = cursor ? cursor.lat.toFixed(4) + "°N  " + cursor.lng.toFixed(4) + "°E" : "— hover the map —";
+
+    return h("div", { className: "app" },
+      h("header", null,
+        h("div", { className: "brand" }, h("h1", null, "Dying Rivers Map"), h("span", null, "Bangladesh")),
+        h("div", { className: "search" },
+          h("svg", { viewBox: "0 0 24 24", "aria-hidden": "true" }, h("circle", { cx: 11, cy: 11, r: 7 }), h("path", { d: "M20 20l-4-4" })),
+          h("input", { type: "search", value: query, placeholder: "Search for a river…", "aria-label": "Search rivers",
+            onChange: function(e){ setQuery(e.target.value); } }),
+          query.trim() && h("div", { className: "hint", role: "status" }, "River search will become available once the river dataset is connected in a later step.")
+        ),
+        h("div", { className: "spacer" })
+      ),
+      h("main", null,
+        h("div", { className: "mapwrap" },
+          h("div", { id: "map", ref: mapEl }),
+          status === "error" && h("div", { className: "banner" }, "The basemap couldn’t be loaded here. This usually means the environment blocks requests to tiles.openfreemap.org. The interface is in place; the same code should render the map when run from a normal web host."),
+          h("div", { className: "ctrls" },
+            h("button", { onClick: function(){ zoomBy(1); }, "aria-label": "Zoom in" }, "+"),
+            h("button", { onClick: function(){ zoomBy(-1); }, "aria-label": "Zoom out" }, "−"),
+            h("button", { onClick: reset, "aria-label": "Reset to Bangladesh", title: "Reset view" }, "⌂")
+          ),
+          h("div", { className: "status" }, coords + "  ·  z" + zoom.toFixed(1)),
+          h("div", { className: "credit" }, h("a", { href: "https://openfreemap.org", target: "_blank", rel: "noopener" }, "OpenFreeMap"), " © OpenMapTiles · Data from ", h("a", { href: "https://www.openstreetmap.org/copyright", target: "_blank", rel: "noopener" }, "OpenStreetMap"))
+        ),
+        h("aside", { "aria-label": "Selected river" },
+          h("p", { className: "eyebrow" }, "Selected river"),
+          h("h2", null, "No river selected"),
+          h("p", null, "Search for a river or select one on the map to see its details here. River data will be added in a later step."),
+          h("div", { className: "fields" }, FIELDS.map(function(f){
+            return h("div", { className: "field", key: f }, h("span", null, f), h("span", null, "—"));
+          }))
+        )
+      )
+    );
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(h(App));
+})();
+</script>
+</body>
+</html>
