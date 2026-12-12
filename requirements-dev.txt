@@ -1,0 +1,4 @@
+# Only needed to regenerate data/countries.geojson from the Natural Earth download
+-r requirements.txt
+shapely>=2.1
+numpy
