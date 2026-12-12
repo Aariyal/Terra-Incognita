@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% from "macros.html" import field %}
+
+{% block head %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/maplibre-gl.css') }}">
+{% endblock %}
+{% block body_class %}page-map{% endblock %}
+
+{% block header_middle %}
+  <div class="search">
+    <input id="search" type="search" autocomplete="off"
+           placeholder="Search for a river, canal or stream (English or বাংলা)…"
+           aria-label="Search waterways">
+    <div id="results" class="results" role="listbox" hidden></div>
+  </div>
+{% endblock %}
+
+{% block content %}
+<main class="layout">
+  <div class="mapwrap">
+    <div id="map"></div>
+
+    <div class="layers">
+      <button id="layers-toggle" type="button" aria-expanded="true">Waterway layers <span id="layers-caret">▾</span></button>
+      <div id="layers-body" class="layers-body">
+        {% for layer in layers %}
+        <label class="row">
+          <input type="checkbox" data-cls="{{ layer.key }}" checked>
+          <span class="sw" style="background: {{ layer.colour }}; height: {{ layer.width }}px"></span>
+          <span>{{ layer.label }}</span>
+          <span class="cnt">{{ "{:,}".format(layer.count) }}</span>
+        </label>
+        {% endfor %}
+        <div class="sep"></div>
+        <label class="row">
+          <input type="checkbox" id="named-only">
+          <span>Named only</span>
+          <span class="cnt">{{ "{:,}".format(named) }}</span>
+        </label>
+        <p class="note">Smaller waterways appear as you zoom in. Fainter lines are unnamed.</p>
+      </div>
+    </div>
+
+    <div class="ctrls">
+      <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
+      <button id="zoom-out" type="button" aria-label="Zoom out">−</button>
+      <button id="zoom-reset" type="button" aria-label="Reset to Bangladesh" title="Reset view">⌂</button>
+    </div>
+
+    <div id="status" class="status">Loading waterways…</div>
+    <div class="credit">
+      Waterways © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL)
+      · Country boundaries: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (public domain), simplified
+    </div>
+  </div>
+
+  <aside aria-label="Selected waterway">
+    <section id="view-empty">
+      <p class="eyebrow">Selected waterway</p>
+      <h2>No waterway selected</h2>
+      <p>Search for a name, or click a line on the map, to see its details here.</p>
+      <div class="callout">{{ "{:,}".format(total) }} OpenStreetMap waterway line features, {{ "{:,}".format(named) }} with a name. Each feature is one mapped line, not a complete river. Most are unnamed.</div>
+      <div class="fields">
+        {% for label in ["Type", "Name (Bangla)", "Name (English)", "Length of this feature", "OSM way", "Source"] %}
+          {{ field(label) }}
+        {% endfor %}
+      </div>
+    </section>
+
+    <section id="view-feature" hidden>
+      <p class="eyebrow">Selected waterway</p>
+      <h2 data-f="title"></h2>
+      <div class="callout">This is a single OpenStreetMap line feature, not a complete river.</div>
+      <button class="btn" type="button" id="show-all" hidden></button>
+      <div class="fields">
+        {{ field("Type", "type") }}
+        {{ field("Name (Bangla)", "bn", "bn") }}
+        {{ field("Name (English)", "en") }}
+        {{ field("Length of this feature", "len") }}
+        {{ field("Same-name features", "same") }}
+        {{ field("OSM way", "osm") }}
+        {{ field("Source", "source") }}
+      </div>
+      <button class="btn clear" type="button">Clear selection</button>
+    </section>
+
+    <section id="view-group" hidden>
+      <p class="eyebrow">Selected name</p>
+      <h2 data-f="title"></h2>
+      <div class="callout">These are all OpenStreetMap line features sharing this name. Matching is by name only, so they may include different watercourses.</div>
+      <div class="fields">
+        {{ field("Features", "n") }}
+        {{ field("Mapped length", "km") }}
+        {{ field("Feature types", "types") }}
+        {{ field("Name (Bangla)", "bn", "bn") }}
+        {{ field("Name (English)", "en") }}
+        {{ field("Source", "source") }}
+      </div>
+      <button class="btn clear" type="button">Clear selection</button>
+    </section>
+  </aside>
+</main>
+
+<script id="app-config" type="application/json">{{ config|tojson }}</script>
+<script src="{{ url_for('static', filename='vendor/maplibre-gl.js') }}"></script>
+<script src="{{ url_for('static', filename='js/map.js') }}"></script>
+{% endblock %}

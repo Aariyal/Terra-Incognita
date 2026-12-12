@@ -1,0 +1,7 @@
+{# One label/value row of the information panel. `name` is the key the script fills in. #}
+{% macro field(label, name=None, extra="") %}
+<div class="field">
+  <span>{{ label }}</span>
+  <span{% if name %} data-f="{{ name }}"{% endif %} class="{{ extra }}">—</span>
+</div>
+{% endmacro %}
