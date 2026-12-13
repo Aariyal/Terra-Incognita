@@ -1,0 +1,776 @@
+{
+  "comparison_start": "2023-01-01",
+  "comparison_end": "2026-11-30",
+  "baseline_period": [
+    "2023-01-01",
+    "2023-02-28"
+  ],
+  "recent_period": [
+    "2026-01-01",
+    "2026-02-28"
+  ],
+  "phase_matched": true,
+  "season_warning": false,
+  "season_warning_message": null,
+  "methodology": {
+    "scale_m": 30,
+    "best_effort": false,
+    "max_cloud_pct": 30,
+    "water_index": "MNDWI = (B3 - B11) / (B3 + B11) > 0",
+    "turbidity_index": "NDTI = (B4 - B3) / (B4 + B3), masked to MNDWI > 0 water pixels",
+    "ndti_sign_convention": "Positive NDTI = higher turbidity; negative NDTI = clearer water; ndti_change_pct suppressed when |baseline| < 0.10 or sign crosses zero",
+    "jrc_dataset": "JRC/GSW1_4/GlobalSurfaceWater (seasonality 1984–2021)"
+  },
+  "rivers": [
+    {
+      "id": "padma",
+      "name": "Padma (Ganges)",
+      "baseline_window": [
+        "2023-01-01",
+        "2023-02-28"
+      ],
+      "recent_window": [
+        "2026-01-01",
+        "2026-02-28"
+      ],
+      "bbox": [
+        87.8888,
+        23.197,
+        90.6626,
+        24.8374
+      ],
+      "scale_m": 30,
+      "channel_buffer_m": 3500,
+      "baseline_scene_count": 89,
+      "recent_scene_count": 107,
+      "mask_and_season_notes": [
+        "Uniform 30 m pixel scale over 3500 m OSM channel corridor.",
+        "NDTI masked strictly to MNDWI > 0 water pixels.",
+        "JRC mean_seasonal_months computed over active river-channel water pixels (MNDWI > 0)."
+      ],
+      "1_pollution": {
+        "baseline_ndti": -0.1677,
+        "recent_ndti": -0.1732,
+        "ndti_delta": -0.0055,
+        "ndti_change_pct": -3.28,
+        "ndti_sign_crossed": false,
+        "ndti_direction": "decreased_turbidity",
+        "water_masked": true,
+        "sign_convention": "Positive NDTI indicates higher turbidity; negative NDTI indicates clearer water. ndti_delta = recent_ndti - baseline_ndti."
+      },
+      "2_shrinking": {
+        "baseline_area_km2": 692.245,
+        "recent_area_km2": 668.143,
+        "water_area_change_pct": -3.48,
+        "floodplain_or_seasonal_flag": false
+      },
+      "3_drying": {
+        "mean_seasonal_months": 8.92,
+        "corridor_water_seasonal_months": 6.87,
+        "corridor_all_pixels_seasonal_months": 3.63,
+        "note": "mean_seasonal_months measures JRC (1984–2021) water persistence on active channel pixels; corridor_water and corridor_all include adjacent floodplains/land."
+      }
+    },
+    {
+      "id": "brahmaputra_jamuna",
+      "name": "Brahmaputra-Jamuna",
+      "baseline_window": [
+        "2023-01-01",
+        "2023-02-28"
+      ],
+      "recent_window": [
+        "2026-01-01",
+        "2026-02-28"
+      ],
+      "bbox": [
+        88.8005,
+        23.6294,
+        90.6774,
+        25.9267
+      ],
+      "scale_m": 30,
+      "channel_buffer_m": 3000,
+      "baseline_scene_count": 121,
+      "recent_scene_count": 160,
+      "mask_and_season_notes": [
+        "Uniform 30 m pixel scale over 3000 m OSM channel corridor.",
+        "NDTI masked strictly to MNDWI > 0 water pixels.",
+        "JRC mean_seasonal_months computed over active river-channel water pixels (MNDWI > 0).",
+        "ndti_change_pct omitted because |baseline_ndti| < 0.1; use ndti_delta."
+      ],
+      "1_pollution": {
+        "baseline_ndti": -0.077,
+        "recent_ndti": -0.0812,
+        "ndti_delta": -0.0042,
+        "ndti_change_pct": null,
+        "ndti_sign_crossed": false,
+        "ndti_direction": "unchanged",
+        "water_masked": true,
+        "sign_convention": "Positive NDTI indicates higher turbidity; negative NDTI indicates clearer water. ndti_delta = recent_ndti - baseline_ndti."
+      },
+      "2_shrinking": {
+        "baseline_area_km2": 649.419,
+        "recent_area_km2": 642.917,
+        "water_area_change_pct": -1,
+        "floodplain_or_seasonal_flag": false
+      },
+      "3_drying": {
+        "mean_seasonal_months": 7.73,
+        "corridor_water_seasonal_months": 6.38,
+        "corridor_all_pixels_seasonal_months": 2.04,
+        "note": "mean_seasonal_months measures JRC (1984–2021) water persistence on active channel pixels; corridor_water and corridor_all include adjacent floodplains/land."
+      }
+    },
+    {
+      "id": "meghna",
+      "name": "Meghna",
+      "baseline_window": [
+        "2023-01-01",
+        "2023-02-28"
+      ],
+      "recent_window": [
+        "2026-01-01",
+        "2026-02-28"
+      ],
+      "bbox": [
+        90.5359,
+        22.3487,
+        91.2362,
+        24.3266
+      ],
+      "scale_m": 30,
+      "channel_buffer_m": 3500,
+      "baseline_scene_count": 115,
+      "recent_scene_count": 127,
+      "mask_and_season_notes": [
+        "Uniform 30 m pixel scale over 3500 m OSM channel corridor.",
+        "NDTI masked strictly to MNDWI > 0 water pixels.",
+        "JRC mean_seasonal_months computed over active river-channel water pixels (MNDWI > 0).",
+        "ndti_change_pct omitted because |baseline_ndti| < 0.1; use ndti_delta."
+      ],
+      "1_pollution": {
+        "baseline_ndti": -0.0769,
+        "recent_ndti": -0.0799,
+        "ndti_delta": -0.003,
+        "ndti_change_pct": null,
+        "ndti_sign_crossed": false,
+        "ndti_direction": "unchanged",
+        "water_masked": true,
+        "sign_convention": "Positive NDTI indicates higher turbidity; negative NDTI indicates clearer water. ndti_delta = recent_ndti - baseline_ndti."
+      },
+      "2_shrinking": {
+        "baseline_area_km2": 1051.739,
+        "recent_area_km2": 1020.528,
+        "water_area_change_pct": -2.97,
+        "floodplain_or_seasonal_flag": false
+      },
+      "3_drying": {
+        "mean_seasonal_months": 11.21,
+        "corridor_water_seasonal_months": 9.77,
+        "corridor_all_pixels_seasonal_months": 6.28,
+        "note": "mean_seasonal_months measures JRC (1984–2021) water persistence on active channel pixels; corridor_water and corridor_all include adjacent floodplains/land."
+      }
+    },
+    {
+      "id": "surma",
+      "name": "Surma",
+      "baseline_window": [
+        "2023-01-01",
+        "2023-02-28"
+      ],
+      "recent_window": [
+        "2026-01-01",
+        "2026-02-28"
+      ],
+      "bbox": [
+        90.9985,
+        24.3612,
+        92.5071,
+        25.1016
+      ],
+      "scale_m": 30,
+      "channel_buffer_m": 1000,
+      "baseline_scene_count": 64,
+      "recent_scene_count": 69,
+      "mask_and_season_notes": [
+        "Uniform 30 m pixel scale over 1000 m OSM channel corridor.",
+        "NDTI masked strictly to MNDWI > 0 water pixels.",
+        "JRC mean_seasonal_months computed over active river-channel water pixels (MNDWI > 0).",
+        "ndti_change_pct omitted because |baseline_ndti| < 0.1; use ndti_delta."
+      ],
+      "1_pollution": {
+        "baseline_ndti": -0.0627,
+        "recent_ndti": -0.1165,
+        "ndti_delta": -0.0538,
+        "ndti_change_pct": null,
+        "ndti_sign_crossed": false,
+        "ndti_direction": "decreased_turbidity",
+        "water_masked": true,
+        "sign_convention": "Positive NDTI indicates higher turbidity; negative NDTI indicates clearer water. ndti_delta = recent_ndti - baseline_ndti."
+      },
+      "2_shrinking": {
+        "baseline_area_km2": 74.733,
+        "recent_area_km2": 61.31,
+        "water_area_change_pct": -17.96,
+        "floodplain_or_seasonal_flag": false
+      },
+      "3_drying": {
+        "mean_seasonal_months": 7.03,
+        "corridor_water_seasonal_months": 4.19,
+        "corridor_all_pixels_seasonal_months": 1.56,
+        "note": "mean_seasonal_months measures JRC (1984–2021) water persistence on active channel pixels; corridor_water and corridor_all include adjacent floodplains/land."
+      }
+    },
+    {
+      "id": "kushiyara",
+      "name": "Kushiyara",
+      "baseline_window": [
+        "2023-01-01",
+        "2023-02-28"
+      ],
+      "recent_window": [
+        "2026-01-01",
+        "2026-02-28"
+      ],
+      "bbox": [
+        91.1339,
+        24.3309,
+        92.499,
+        24.9203
+      ],
+      "scale_m": 30,
+      "channel_buffer_m": 1000,
+      "baseline_scene_count": 41,
+      "recent_scene_count": 40,
+      "mask_and_season_notes": [
+        "Uniform 30 m pixel scale over 1000 m OSM channel corridor.",
+        "NDTI masked strictly to MNDWI > 0 water pixels.",
+        "JRC mean_seasonal_months computed over active river-channel water pixels (MNDWI > 0).",
+        "ndti_change_pct omitted because |baseline_ndti| < 0.1; use ndti_delta."
+      ],
+      "1_pollution": {
+        "baseline_ndti": -0.0593,
+        "recent_ndti": -0.1149,
+        "ndti_delta": -0.0556,
+        "ndti_change_pct": null,
+        "ndti_sign_crossed": false,
+        "ndti_direction": "decreased_turbidity",
+        "water_masked": true,
+        "sign_convention": "Positive NDTI indicates higher turbidity; negative NDTI indicates clearer water. ndti_delta = recent_ndti - baseline_ndti."
+      },
+      "2_shrinking": {
+        "baseline_area_km2": 66.311,
+        "recent_area_km2": 50.86,
+        "water_area_change_pct": -23.3,
+        "floodplain_or_seasonal_flag": false
+      },
+      "3_drying": {
+        "mean_seasonal_months": 5.38,
+        "corridor_water_seasonal_months": 3.93,
+        "corridor_all_pixels_seasonal_months": 0.74,
+        "note": "mean_seasonal_months measures JRC (1984–2021) water persistence on active channel pixels; corridor_water and corridor_all include adjacent floodplains/land."
+      }
+    },
+    {
+      "id": "teesta",
+      "name": "Teesta",
+      "baseline_window": [
+        "2023-01-01",
+        "2023-02-28"
+      ],
+      "recent_window": [
+        "2026-01-01",
+        "2026-02-28"
+      ],
+      "bbox": [
+        88.8709,
+        25.3867,
+        89.6984,
+        26.343
+      ],
+      "scale_m": 30,
+      "channel_buffer_m": 1200,
+      "baseline_scene_count": 42,
+      "recent_scene_count": 54,
+      "mask_and_season_notes": [
+        "Uniform 30 m pixel scale over 1200 m OSM channel corridor.",
+        "NDTI masked strictly to MNDWI > 0 water pixels.",
+        "JRC mean_seasonal_months computed over active river-channel water pixels (MNDWI > 0).",
+        "ndti_change_pct omitted because |baseline_ndti| < 0.1; use ndti_delta.",
+        "Large water-area shift (45.06%) may reflect seasonal water-level variation, braiding, or residual floodplain moisture."
+      ],
+      "1_pollution": {
+        "baseline_ndti": -0.0616,
+        "recent_ndti": -0.0763,
+        "ndti_delta": -0.0147,
+        "ndti_change_pct": null,
+        "ndti_sign_crossed": false,
+        "ndti_direction": "decreased_turbidity",
+        "water_masked": true,
+        "sign_convention": "Positive NDTI indicates higher turbidity; negative NDTI indicates clearer water. ndti_delta = recent_ndti - baseline_ndti."
+      },
+      "2_shrinking": {
+        "baseline_area_km2": 30.212,
+        "recent_area_km2": 43.826,
+        "water_area_change_pct": 45.06,
+        "floodplain_or_seasonal_flag": true
+      },
+      "3_drying": {
+        "mean_seasonal_months": 5.31,
+        "corridor_water_seasonal_months": 3.99,
+        "corridor_all_pixels_seasonal_months": 1.83,
+        "note": "mean_seasonal_months measures JRC (1984–2021) water persistence on active channel pixels; corridor_water and corridor_all include adjacent floodplains/land."
+      }
+    },
+    {
+      "id": "karnaphuli",
+      "name": "Karnaphuli",
+      "baseline_window": [
+        "2023-01-01",
+        "2023-02-28"
+      ],
+      "recent_window": [
+        "2026-01-01",
+        "2026-02-28"
+      ],
+      "bbox": [
+        91.786,
+        22.215,
+        92.4047,
+        22.9387
+      ],
+      "scale_m": 30,
+      "channel_buffer_m": 1000,
+      "baseline_scene_count": 41,
+      "recent_scene_count": 44,
+      "mask_and_season_notes": [
+        "Uniform 30 m pixel scale over 1000 m OSM channel corridor.",
+        "NDTI masked strictly to MNDWI > 0 water pixels.",
+        "JRC mean_seasonal_months computed over active river-channel water pixels (MNDWI > 0)."
+      ],
+      "1_pollution": {
+        "baseline_ndti": -0.1079,
+        "recent_ndti": -0.1382,
+        "ndti_delta": -0.0303,
+        "ndti_change_pct": -28.08,
+        "ndti_sign_crossed": false,
+        "ndti_direction": "decreased_turbidity",
+        "water_masked": true,
+        "sign_convention": "Positive NDTI indicates higher turbidity; negative NDTI indicates clearer water. ndti_delta = recent_ndti - baseline_ndti."
+      },
+      "2_shrinking": {
+        "baseline_area_km2": 60.962,
+        "recent_area_km2": 67.862,
+        "water_area_change_pct": 11.32,
+        "floodplain_or_seasonal_flag": false
+      },
+      "3_drying": {
+        "mean_seasonal_months": 9.83,
+        "corridor_water_seasonal_months": 9.03,
+        "corridor_all_pixels_seasonal_months": 2.44,
+        "note": "mean_seasonal_months measures JRC (1984–2021) water persistence on active channel pixels; corridor_water and corridor_all include adjacent floodplains/land."
+      }
+    },
+    {
+      "id": "buriganga",
+      "name": "Buriganga",
+      "baseline_window": [
+        "2023-01-01",
+        "2023-02-28"
+      ],
+      "recent_window": [
+        "2026-01-01",
+        "2026-02-28"
+      ],
+      "bbox": [
+        90.2976,
+        23.6206,
+        90.4769,
+        23.7909
+      ],
+      "scale_m": 30,
+      "channel_buffer_m": 600,
+      "baseline_scene_count": 18,
+      "recent_scene_count": 22,
+      "mask_and_season_notes": [
+        "Uniform 30 m pixel scale over 600 m OSM channel corridor.",
+        "NDTI masked strictly to MNDWI > 0 water pixels.",
+        "JRC mean_seasonal_months computed over active river-channel water pixels (MNDWI > 0).",
+        "ndti_change_pct omitted because |baseline_ndti| < 0.1; use ndti_delta."
+      ],
+      "1_pollution": {
+        "baseline_ndti": -0.0015,
+        "recent_ndti": -0.0254,
+        "ndti_delta": -0.0239,
+        "ndti_change_pct": null,
+        "ndti_sign_crossed": false,
+        "ndti_direction": "decreased_turbidity",
+        "water_masked": true,
+        "sign_convention": "Positive NDTI indicates higher turbidity; negative NDTI indicates clearer water. ndti_delta = recent_ndti - baseline_ndti."
+      },
+      "2_shrinking": {
+        "baseline_area_km2": 7.501,
+        "recent_area_km2": 7.51,
+        "water_area_change_pct": 0.12,
+        "floodplain_or_seasonal_flag": false
+      },
+      "3_drying": {
+        "mean_seasonal_months": 9.67,
+        "corridor_water_seasonal_months": 8.45,
+        "corridor_all_pixels_seasonal_months": 1.92,
+        "note": "mean_seasonal_months measures JRC (1984–2021) water persistence on active channel pixels; corridor_water and corridor_all include adjacent floodplains/land."
+      }
+    },
+    {
+      "id": "turag",
+      "name": "Turag",
+      "baseline_window": [
+        "2023-01-01",
+        "2023-02-28"
+      ],
+      "recent_window": [
+        "2026-01-01",
+        "2026-02-28"
+      ],
+      "bbox": [
+        90.3297,
+        23.7789,
+        90.467,
+        23.9268
+      ],
+      "scale_m": 30,
+      "channel_buffer_m": 600,
+      "baseline_scene_count": 18,
+      "recent_scene_count": 22,
+      "mask_and_season_notes": [
+        "Uniform 30 m pixel scale over 600 m OSM channel corridor.",
+        "NDTI masked strictly to MNDWI > 0 water pixels.",
+        "JRC mean_seasonal_months computed over active river-channel water pixels (MNDWI > 0).",
+        "ndti_change_pct omitted because |baseline_ndti| < 0.1; use ndti_delta.",
+        "Large water-area shift (48.27%) may reflect seasonal water-level variation, braiding, or residual floodplain moisture."
+      ],
+      "1_pollution": {
+        "baseline_ndti": -0.0352,
+        "recent_ndti": -0.0356,
+        "ndti_delta": -0.0004,
+        "ndti_change_pct": null,
+        "ndti_sign_crossed": false,
+        "ndti_direction": "unchanged",
+        "water_masked": true,
+        "sign_convention": "Positive NDTI indicates higher turbidity; negative NDTI indicates clearer water. ndti_delta = recent_ndti - baseline_ndti."
+      },
+      "2_shrinking": {
+        "baseline_area_km2": 2.911,
+        "recent_area_km2": 4.316,
+        "water_area_change_pct": 48.27,
+        "floodplain_or_seasonal_flag": true
+      },
+      "3_drying": {
+        "mean_seasonal_months": 3.79,
+        "corridor_water_seasonal_months": 2.82,
+        "corridor_all_pixels_seasonal_months": 1.05,
+        "note": "mean_seasonal_months measures JRC (1984–2021) water persistence on active channel pixels; corridor_water and corridor_all include adjacent floodplains/land."
+      }
+    },
+    {
+      "id": "shitalakkhya",
+      "name": "Shitalakkhya",
+      "baseline_window": [
+        "2023-01-01",
+        "2023-02-28"
+      ],
+      "recent_window": [
+        "2026-01-01",
+        "2026-02-28"
+      ],
+      "bbox": [
+        90.4914,
+        23.5597,
+        90.6594,
+        24.2798
+      ],
+      "scale_m": 30,
+      "channel_buffer_m": 900,
+      "baseline_scene_count": 20,
+      "recent_scene_count": 22,
+      "mask_and_season_notes": [
+        "Uniform 30 m pixel scale over 900 m OSM channel corridor.",
+        "NDTI masked strictly to MNDWI > 0 water pixels.",
+        "JRC mean_seasonal_months computed over active river-channel water pixels (MNDWI > 0).",
+        "ndti_change_pct omitted because |baseline_ndti| < 0.1; use ndti_delta."
+      ],
+      "1_pollution": {
+        "baseline_ndti": -0.0506,
+        "recent_ndti": -0.0844,
+        "ndti_delta": -0.0338,
+        "ndti_change_pct": null,
+        "ndti_sign_crossed": false,
+        "ndti_direction": "decreased_turbidity",
+        "water_masked": true,
+        "sign_convention": "Positive NDTI indicates higher turbidity; negative NDTI indicates clearer water. ndti_delta = recent_ndti - baseline_ndti."
+      },
+      "2_shrinking": {
+        "baseline_area_km2": 30.56,
+        "recent_area_km2": 31.03,
+        "water_area_change_pct": 1.54,
+        "floodplain_or_seasonal_flag": false
+      },
+      "3_drying": {
+        "mean_seasonal_months": 7.34,
+        "corridor_water_seasonal_months": 6.68,
+        "corridor_all_pixels_seasonal_months": 0.99,
+        "note": "mean_seasonal_months measures JRC (1984–2021) water persistence on active channel pixels; corridor_water and corridor_all include adjacent floodplains/land."
+      }
+    },
+    {
+      "id": "dhaleshwari",
+      "name": "Dhaleshwari",
+      "baseline_window": [
+        "2023-01-01",
+        "2023-02-28"
+      ],
+      "recent_window": [
+        "2026-01-01",
+        "2026-02-28"
+      ],
+      "bbox": [
+        89.9158,
+        23.554,
+        90.5611,
+        24.0734
+      ],
+      "scale_m": 30,
+      "channel_buffer_m": 1000,
+      "baseline_scene_count": 30,
+      "recent_scene_count": 33,
+      "mask_and_season_notes": [
+        "Uniform 30 m pixel scale over 1000 m OSM channel corridor.",
+        "NDTI masked strictly to MNDWI > 0 water pixels.",
+        "JRC mean_seasonal_months computed over active river-channel water pixels (MNDWI > 0).",
+        "ndti_change_pct omitted because |baseline_ndti| < 0.1; use ndti_delta."
+      ],
+      "1_pollution": {
+        "baseline_ndti": -0.0251,
+        "recent_ndti": -0.0371,
+        "ndti_delta": -0.012,
+        "ndti_change_pct": null,
+        "ndti_sign_crossed": false,
+        "ndti_direction": "decreased_turbidity",
+        "water_masked": true,
+        "sign_convention": "Positive NDTI indicates higher turbidity; negative NDTI indicates clearer water. ndti_delta = recent_ndti - baseline_ndti."
+      },
+      "2_shrinking": {
+        "baseline_area_km2": 19.587,
+        "recent_area_km2": 21.302,
+        "water_area_change_pct": 8.76,
+        "floodplain_or_seasonal_flag": false
+      },
+      "3_drying": {
+        "mean_seasonal_months": 8.59,
+        "corridor_water_seasonal_months": 4.44,
+        "corridor_all_pixels_seasonal_months": 0.86,
+        "note": "mean_seasonal_months measures JRC (1984–2021) water persistence on active channel pixels; corridor_water and corridor_all include adjacent floodplains/land."
+      }
+    },
+    {
+      "id": "gorai_madhumati_baleshwar",
+      "name": "Gorai-Madhumati-Baleshwar",
+      "baseline_window": [
+        "2023-01-01",
+        "2023-02-28"
+      ],
+      "recent_window": [
+        "2026-01-01",
+        "2026-02-28"
+      ],
+      "bbox": [
+        89.0958,
+        21.924,
+        89.9231,
+        23.9736
+      ],
+      "scale_m": 30,
+      "channel_buffer_m": 1500,
+      "baseline_scene_count": 56,
+      "recent_scene_count": 71,
+      "mask_and_season_notes": [
+        "Uniform 30 m pixel scale over 1500 m OSM channel corridor.",
+        "NDTI masked strictly to MNDWI > 0 water pixels.",
+        "JRC mean_seasonal_months computed over active river-channel water pixels (MNDWI > 0).",
+        "ndti_change_pct omitted because |baseline_ndti| < 0.1; use ndti_delta."
+      ],
+      "1_pollution": {
+        "baseline_ndti": -0.0464,
+        "recent_ndti": -0.0569,
+        "ndti_delta": -0.0105,
+        "ndti_change_pct": null,
+        "ndti_sign_crossed": false,
+        "ndti_direction": "decreased_turbidity",
+        "water_masked": true,
+        "sign_convention": "Positive NDTI indicates higher turbidity; negative NDTI indicates clearer water. ndti_delta = recent_ndti - baseline_ndti."
+      },
+      "2_shrinking": {
+        "baseline_area_km2": 202.292,
+        "recent_area_km2": 205.167,
+        "water_area_change_pct": 1.42,
+        "floodplain_or_seasonal_flag": false
+      },
+      "3_drying": {
+        "mean_seasonal_months": 11.11,
+        "corridor_water_seasonal_months": 9.6,
+        "corridor_all_pixels_seasonal_months": 3.76,
+        "note": "mean_seasonal_months measures JRC (1984–2021) water persistence on active channel pixels; corridor_water and corridor_all include adjacent floodplains/land."
+      }
+    },
+    {
+      "id": "rupsa_pasur",
+      "name": "Rupsa-Pasur",
+      "baseline_window": [
+        "2023-01-01",
+        "2023-02-28"
+      ],
+      "recent_window": [
+        "2026-01-01",
+        "2026-02-28"
+      ],
+      "bbox": [
+        89.5072,
+        22.3347,
+        89.6956,
+        22.8327
+      ],
+      "scale_m": 30,
+      "channel_buffer_m": 1500,
+      "baseline_scene_count": 23,
+      "recent_scene_count": 22,
+      "mask_and_season_notes": [
+        "Uniform 30 m pixel scale over 1500 m OSM channel corridor.",
+        "NDTI masked strictly to MNDWI > 0 water pixels.",
+        "JRC mean_seasonal_months computed over active river-channel water pixels (MNDWI > 0).",
+        "ndti_change_pct omitted because |baseline_ndti| < 0.1; use ndti_delta."
+      ],
+      "1_pollution": {
+        "baseline_ndti": 0.0051,
+        "recent_ndti": 0.0007,
+        "ndti_delta": -0.0044,
+        "ndti_change_pct": null,
+        "ndti_sign_crossed": false,
+        "ndti_direction": "unchanged",
+        "water_masked": true,
+        "sign_convention": "Positive NDTI indicates higher turbidity; negative NDTI indicates clearer water. ndti_delta = recent_ndti - baseline_ndti."
+      },
+      "2_shrinking": {
+        "baseline_area_km2": 87.226,
+        "recent_area_km2": 85.409,
+        "water_area_change_pct": -2.08,
+        "floodplain_or_seasonal_flag": false
+      },
+      "3_drying": {
+        "mean_seasonal_months": 10.99,
+        "corridor_water_seasonal_months": 9.34,
+        "corridor_all_pixels_seasonal_months": 4.48,
+        "note": "mean_seasonal_months measures JRC (1984–2021) water persistence on active channel pixels; corridor_water and corridor_all include adjacent floodplains/land."
+      }
+    },
+    {
+      "id": "atrai",
+      "name": "Atrai",
+      "baseline_window": [
+        "2023-01-01",
+        "2023-02-28"
+      ],
+      "recent_window": [
+        "2026-01-01",
+        "2026-02-28"
+      ],
+      "bbox": [
+        88.6866,
+        24.3633,
+        89.2638,
+        25.9028
+      ],
+      "scale_m": 30,
+      "channel_buffer_m": 1000,
+      "baseline_scene_count": 39,
+      "recent_scene_count": 50,
+      "mask_and_season_notes": [
+        "Uniform 30 m pixel scale over 1000 m OSM channel corridor.",
+        "NDTI masked strictly to MNDWI > 0 water pixels.",
+        "JRC mean_seasonal_months computed over active river-channel water pixels (MNDWI > 0).",
+        "ndti_change_pct omitted because |baseline_ndti| < 0.1; use ndti_delta."
+      ],
+      "1_pollution": {
+        "baseline_ndti": -0.0353,
+        "recent_ndti": -0.0309,
+        "ndti_delta": 0.0044,
+        "ndti_change_pct": null,
+        "ndti_sign_crossed": false,
+        "ndti_direction": "unchanged",
+        "water_masked": true,
+        "sign_convention": "Positive NDTI indicates higher turbidity; negative NDTI indicates clearer water. ndti_delta = recent_ndti - baseline_ndti."
+      },
+      "2_shrinking": {
+        "baseline_area_km2": 63.136,
+        "recent_area_km2": 83.211,
+        "water_area_change_pct": 31.8,
+        "floodplain_or_seasonal_flag": false
+      },
+      "3_drying": {
+        "mean_seasonal_months": 4.27,
+        "corridor_water_seasonal_months": 3.76,
+        "corridor_all_pixels_seasonal_months": 0.36,
+        "note": "mean_seasonal_months measures JRC (1984–2021) water persistence on active channel pixels; corridor_water and corridor_all include adjacent floodplains/land."
+      }
+    },
+    {
+      "id": "sangu",
+      "name": "Sangu",
+      "baseline_window": [
+        "2023-01-01",
+        "2023-02-28"
+      ],
+      "recent_window": [
+        "2026-01-01",
+        "2026-02-28"
+      ],
+      "bbox": [
+        91.8337,
+        21.2626,
+        92.6353,
+        22.2356
+      ],
+      "scale_m": 30,
+      "channel_buffer_m": 1000,
+      "baseline_scene_count": 41,
+      "recent_scene_count": 47,
+      "mask_and_season_notes": [
+        "Uniform 30 m pixel scale over 1000 m OSM channel corridor.",
+        "NDTI masked strictly to MNDWI > 0 water pixels.",
+        "JRC mean_seasonal_months computed over active river-channel water pixels (MNDWI > 0).",
+        "ndti_change_pct omitted because |baseline_ndti| < 0.1; use ndti_delta."
+      ],
+      "1_pollution": {
+        "baseline_ndti": -0.0373,
+        "recent_ndti": -0.0256,
+        "ndti_delta": 0.0117,
+        "ndti_change_pct": null,
+        "ndti_sign_crossed": false,
+        "ndti_direction": "increased_turbidity",
+        "water_masked": true,
+        "sign_convention": "Positive NDTI indicates higher turbidity; negative NDTI indicates clearer water. ndti_delta = recent_ndti - baseline_ndti."
+      },
+      "2_shrinking": {
+        "baseline_area_km2": 23.443,
+        "recent_area_km2": 24.047,
+        "water_area_change_pct": 2.58,
+        "floodplain_or_seasonal_flag": false
+      },
+      "3_drying": {
+        "mean_seasonal_months": 8.46,
+        "corridor_water_seasonal_months": 7.14,
+        "corridor_all_pixels_seasonal_months": 0.55,
+        "note": "mean_seasonal_months measures JRC (1984–2021) water persistence on active channel pixels; corridor_water and corridor_all include adjacent floodplains/land."
+      }
+    }
+  ]
+}

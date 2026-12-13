@@ -167,7 +167,7 @@ function loadServiceAccountKey() {
     return JSON.parse(fs.readFileSync(keyFile, "utf-8"));
   }
   throw new Error(
-    "Missing Earth Engine credentials. Set GEE_SERVICE_ACCOUNT_JSON in your environment."
+    "Live Earth Engine queries require GEE_SERVICE_ACCOUNT_JSON (or GEE_KEY_FILE) in your server environment. Default dry-season metrics remain loaded."
   );
 }
 
