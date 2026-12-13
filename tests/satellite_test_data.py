@@ -1,254 +1,246 @@
+"""River pollution / shrinking / drying metrics, optimized for speed.
+
+python river_metrics_fast.py            # fast mode (coarser pixels for large boxes)
+python river_metrics_fast.py --exact    # original 20 m / 30 m resolution
+python river_metrics_fast.py --refresh  # ignore cached results
+"""
+
+import argparse
 import json
+import math
+import os
+import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
+
 import ee
 
-# Replace with your actual Google Cloud Project ID registered for Earth Engine
 GEE_PROJECT_ID = "metal-dimension-389706"
-ee.Initialize(project=GEE_PROJECT_ID)
+HIGH_VOLUME_URL = "https://earthengine-highvolume.googleapis.com"
+
+CACHE_FILE = "river_cache.json"
+OUTPUT_FILE = "river_metrics.json"
+MAX_WORKERS = 20            # lower this if you see "Too many requests" errors
+FAST_PIXEL_BUDGET = 4e6     # pixels per river box in fast mode; lower = faster
+MAX_CLOUD_PCT = 30
+
+BASELINE = ("2019-11-01", "2020-02-28")
+RECENT = ("2025-11-01", "2026-02-28")
+
+# (id, name, [min_lon, min_lat, max_lon, max_lat])
+RIVERS = [
+    ("padma", "Padma (Ganges)", [88.60, 23.22, 90.65, 24.45]),
+    ("brahmaputra_jamuna", "Brahmaputra-Jamuna", [89.55, 23.75, 89.95, 25.95]),
+    ("meghna", "Meghna", [90.50, 22.25, 91.15, 24.15]),
+    ("surma", "Surma", [91.15, 24.45, 92.35, 25.05]),
+    ("kushiyara", "Kushiyara", [91.15, 24.50, 92.45, 24.92]),
+    ("teesta", "Teesta", [88.90, 25.45, 89.70, 26.25]),
+    ("karnaphuli", "Karnaphuli", [91.78, 22.22, 91.90, 22.38]),
+    ("buriganga", "Buriganga", [90.33, 23.66, 90.44, 23.78]),
+    ("turag", "Turag", [90.28, 23.78, 90.42, 23.95]),
+    ("shitalakkhya", "Shitalakkhya", [90.48, 23.56, 90.62, 23.86]),
+    ("dhaleshwari", "Dhaleshwari", [89.85, 23.52, 90.48, 23.95]),
+    ("gorai_madhumati_baleshwar", "Gorai-Madhumati-Baleshwar", [89.10, 21.85, 90.00, 23.95]),
+    ("rupsa_pasur", "Rupsa-Pasur", [89.45, 21.75, 89.68, 22.85]),
+    ("atrai", "Atrai", [88.55, 24.30, 89.45, 25.95]),
+    ("sangu", "Sangu", [91.85, 21.30, 92.60, 22.20]),
+]
 
 
-def mask_s2_sr(image: ee.Image) -> ee.Image:
-    """Mask clouds and cirrus using Sentinel-2 Scene Classification Layer (SCL)."""
-    scl = image.select("SCL")
-    # Exclude 3=cloud shadow, 8=cloud medium prob, 9=cloud high prob, 10=thin cirrus, 11=snow/ice
-    valid = (
-        scl.neq(3)
-        .And(scl.neq(8))
-        .And(scl.neq(9))
-        .And(scl.neq(10))
-        .And(scl.neq(11))
-    )
-    scaled = image.select(["B3", "B4", "B11"]).multiply(0.0001)
-    return scaled.updateMask(valid).copyProperties(image, ["system:time_start"])
+def scale_for(bbox, exact):
+    """Pixel size in metres: 20 m for small boxes, coarser for large ones."""
+    if exact:
+        return 20
+    min_lon, min_lat, max_lon, max_lat = bbox
+    width = (max_lon - min_lon) * 111_320 * math.cos(math.radians((min_lat + max_lat) / 2))
+    height = (max_lat - min_lat) * 110_570
+    return max(20, math.ceil(math.sqrt(width * height / FAST_PIXEL_BUDGET) / 10) * 10)
 
 
-def s2_period_stats(aoi: ee.Geometry, start_date: str, end_date: str) -> dict:
-    """Compute mean NDTI (1. Pollution) and MNDWI water area km^2 (2. Shrinking)."""
-    col = (
+def mask_s2_sr(image):
+    """Drop cloud shadow, cloud, cirrus and snow pixels (SCL 3, 8, 9, 10, 11)."""
+    valid = image.select("SCL").remap([3, 8, 9, 10, 11], [0, 0, 0, 0, 0], 1)
+    return image.select(["B3", "B4", "B11"]).multiply(0.0001).updateMask(valid)
+
+
+def period_query(aoi, date_range, scale):
+    """NDTI and water area for one period, computed in a single request."""
+    composite = (
         ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED")
         .filterBounds(aoi)
-        .filterDate(start_date, end_date)
-        .filter(ee.Filter.lt("CLOUDY_PIXEL_PERCENTAGE", 30))
+        .filterDate(*date_range)
+        .filter(ee.Filter.lt("CLOUDY_PIXEL_PERCENTAGE", MAX_CLOUD_PCT))
+        .select(["B3", "B4", "B11", "SCL"])
         .map(mask_s2_sr)
+        .median()
     )
-
-    composite = col.median().clip(aoi)
-
-    # 1. Pollution proxy: NDTI = (B4 - B3) / (B4 + B3)
-    ndti = composite.normalizedDifference(["B4", "B3"]).rename("NDTI")
-    ndti_val = ndti.reduceRegion(
-        reducer=ee.Reducer.mean(),
+    ndti = composite.normalizedDifference(["B4", "B3"]).rename("ndti")
+    area = (
+        composite.normalizedDifference(["B3", "B11"])
+        .gt(0)
+        .multiply(ee.Image.pixelArea())
+        .rename("area")
+    )
+    return ndti.addBands(area).reduceRegion(
+        reducer=ee.Reducer.mean().combine(ee.Reducer.sum(), sharedInputs=True),
         geometry=aoi,
-        scale=20,
-        maxPixels=1e8,
-    ).get("NDTI").getInfo()
-
-    # 2. Shrinking proxy: MNDWI = (B3 - B11) / (B3 + B11); water where MNDWI > 0
-    mndwi = composite.normalizedDifference(["B3", "B11"]).rename("MNDWI")
-    water_mask = mndwi.gt(0)
-    area_m2_val = (
-        water_mask.multiply(ee.Image.pixelArea())
-        .reduceRegion(
-            reducer=ee.Reducer.sum(),
-            geometry=aoi,
-            scale=20,
-            maxPixels=1e8,
-        )
-        .get("MNDWI")
-        .getInfo()
+        scale=scale,
+        maxPixels=1e9,
+        tileScale=4,
     )
 
-    return {
-        "mean_ndti": round(float(ndti_val), 4) if ndti_val is not None else None,
-        "water_area_km2": round(float(area_m2_val) / 1e6, 3) if area_m2_val is not None else None,
-    }
 
-
-def jrc_drying_stats(aoi: ee.Geometry) -> dict:
-    """3. Drying proxy: mean JRC Global Surface Water seasonality (0-12 months)."""
-    gsw = ee.Image("JRC/GSW1_4/GlobalSurfaceWater").clip(aoi)
-    months_val = (
-        gsw.select("seasonality")
+def jrc_query(aoi, scale):
+    """Mean JRC Global Surface Water seasonality (months)."""
+    return (
+        ee.Image("JRC/GSW1_4/GlobalSurfaceWater")
+        .select("seasonality")
         .reduceRegion(
             reducer=ee.Reducer.mean(),
             geometry=aoi,
-            scale=30,
-            maxPixels=1e8,
+            scale=scale,
+            maxPixels=1e9,
+            tileScale=4,
         )
-        .get("seasonality")
-        .getInfo()
     )
 
-    return {
-        "mean_seasonal_months": round(float(months_val), 2) if months_val is not None else None
-    }
+
+def fetch(bbox, date_range, scale, attempts=3):
+    """Run one server request. date_range=None means the JRC query."""
+    for attempt in range(attempts):
+        try:
+            aoi = ee.Geometry.Rectangle(bbox)
+            if date_range is None:
+                return jrc_query(aoi, scale).getInfo()
+            return period_query(aoi, date_range, scale).getInfo()
+        except Exception:
+            if attempt == attempts - 1:
+                raise
+            time.sleep(2 ** attempt)
 
 
-def analyze_river(
-    river_id: str,
-    name: str,
-    bbox: list[float],
-    baseline_range: tuple[str, str],
-    recent_range: tuple[str, str],
-) -> dict:
-    """Compute metrics 1-3 for a single river bounding box [min_lon, min_lat, max_lon, max_lat]."""
-    aoi = ee.Geometry.Rectangle(bbox)
-
-    base = s2_period_stats(aoi, baseline_range[0], baseline_range[1])
-    recent = s2_period_stats(aoi, recent_range[0], recent_range[1])
-    drying = jrc_drying_stats(aoi)
-
-    ndti_change_pct = None
-    if base["mean_ndti"] not in (None, 0) and recent["mean_ndti"] is not None:
-        ndti_change_pct = round(
-            ((recent["mean_ndti"] - base["mean_ndti"]) / abs(base["mean_ndti"])) * 100, 2
-        )
-
-    area_change_pct = None
-    if base["water_area_km2"] not in (None, 0) and recent["water_area_km2"] is not None:
-        area_change_pct = round(
-            ((recent["water_area_km2"] - base["water_area_km2"]) / base["water_area_km2"]) * 100, 2
-        )
-
-    return {
-        "id": river_id,
-        "name": name,
-        "1_pollution": {
-            "baseline_ndti": base["mean_ndti"],
-            "recent_ndti": recent["mean_ndti"],
-            "ndti_change_pct": ndti_change_pct,
-        },
-        "2_shrinking": {
-            "baseline_area_km2": base["water_area_km2"],
-            "recent_area_km2": recent["water_area_km2"],
-            "water_area_change_pct": area_change_pct,
-        },
-        "3_drying": drying,
-    }
+def load_cache():
+    try:
+        with open(CACHE_FILE) as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
 
 
-def print_results_1_to_3(results: list[dict], baseline_window: tuple[str, str], recent_window: tuple[str, str]) -> None:
-    """Print clear human-readable results for items 1, 2, and 3."""
+def save_json(path, data):
+    """Write atomically so an interrupted run cannot corrupt the file."""
+    with open(path + ".tmp", "w") as f:
+        json.dump(data, f, indent=2)
+    os.replace(path + ".tmp", path)
+
+
+def collect(exact, refresh):
+    """Fetch every (river, period) pair in parallel, reusing cached answers."""
+    cache = {} if refresh else load_cache()
+    data, pending = {}, {}
+
+    for river_id, _, bbox in RIVERS:
+        scale = scale_for(bbox, exact)
+        jobs = {
+            "baseline": (BASELINE, scale),
+            "recent": (RECENT, scale),
+            "jrc": (None, 30 if exact else max(30, scale)),
+        }
+        for kind, (date_range, job_scale) in jobs.items():
+            key = json.dumps([kind, bbox, date_range, job_scale, MAX_CLOUD_PCT])
+            if key in cache:
+                data[river_id, kind] = cache[key]
+            else:
+                pending[river_id, kind] = (key, bbox, date_range, job_scale)
+
+    if not pending:
+        return data
+
+    ee.Initialize(project=GEE_PROJECT_ID, opt_url=HIGH_VOLUME_URL)
+    print(f"Requesting {len(pending)} results from Earth Engine...")
+
+    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
+        futures = {
+            pool.submit(fetch, bbox, date_range, scale): (job, key)
+            for job, (key, bbox, date_range, scale) in pending.items()
+        }
+        for done, future in enumerate(as_completed(futures), 1):
+            job, key = futures[future]
+            try:
+                data[job] = cache[key] = future.result()
+                save_json(CACHE_FILE, cache)
+                print(f"  [{done}/{len(pending)}] {job[0]} {job[1]}")
+            except Exception as exc:
+                print(f"  [{done}/{len(pending)}] FAILED {job[0]} {job[1]}: {exc}")
+
+    return data
+
+
+def rounded(value, digits, divisor=1):
+    return None if value is None else round(value / divisor, digits)
+
+
+def pct_change(old, new):
+    if old in (None, 0) or new is None:
+        return None
+    return round((new - old) / abs(old) * 100, 2)
+
+
+def build_results(data, exact):
+    results = []
+    for river_id, name, bbox in RIVERS:
+        base = data.get((river_id, "baseline"), {})
+        recent = data.get((river_id, "recent"), {})
+        jrc = data.get((river_id, "jrc"), {})
+
+        base_ndti = rounded(base.get("ndti_mean"), 4)
+        recent_ndti = rounded(recent.get("ndti_mean"), 4)
+        base_area = rounded(base.get("area_sum"), 3, 1e6)
+        recent_area = rounded(recent.get("area_sum"), 3, 1e6)
+
+        results.append({
+            "id": river_id,
+            "name": name,
+            "scale_m": scale_for(bbox, exact),
+            "1_pollution": {
+                "baseline_ndti": base_ndti,
+                "recent_ndti": recent_ndti,
+                "ndti_change_pct": pct_change(base_ndti, recent_ndti),
+            },
+            "2_shrinking": {
+                "baseline_area_km2": base_area,
+                "recent_area_km2": recent_area,
+                "water_area_change_pct": pct_change(base_area, recent_area),
+            },
+            "3_drying": {"mean_seasonal_months": rounded(jrc.get("seasonality"), 2)},
+        })
+    return results
+
+
+def print_results(results):
     for r in results:
-        p = r["1_pollution"]
-        s = r["2_shrinking"]
-        d = r["3_drying"]
-
+        p, s, d = r["1_pollution"], r["2_shrinking"], r["3_drying"]
         print("=" * 56)
-        print(f"River: {r['name']} ({r['id']})")
-        print(f"Windows: {baseline_window[0]}..{baseline_window[1]} vs {recent_window[0]}..{recent_window[1]}")
-        print("-" * 56)
-        print(
-            f"1. Pollution (NDTI):   {p['baseline_ndti']} -> {p['recent_ndti']} "
-            f"({p['ndti_change_pct']}% change)"
-        )
-        print(
-            f"2. Shrinking (Area):   {s['baseline_area_km2']} km² -> {s['recent_area_km2']} km² "
-            f"({s['water_area_change_pct']}% change)"
-        )
-        print(
-            f"3. Drying (JRC):       {d['mean_seasonal_months']} months/yr average water presence"
-        )
+        print(f"River: {r['name']} ({r['id']}), {r['scale_m']} m pixels")
+        print(f"1. Pollution (NDTI): {p['baseline_ndti']} -> {p['recent_ndti']} "
+              f"({p['ndti_change_pct']}% change)")
+        print(f"2. Shrinking (area): {s['baseline_area_km2']} -> {s['recent_area_km2']} km² "
+              f"({s['water_area_change_pct']}% change)")
+        print(f"3. Drying (JRC):     {d['mean_seasonal_months']} months/yr")
     print("=" * 56)
 
 
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--exact", action="store_true", help="use 20 m / 30 m pixels")
+    parser.add_argument("--refresh", action="store_true", help="ignore the cache")
+    args = parser.parse_args()
+
+    start = time.perf_counter()
+    results = build_results(collect(args.exact, args.refresh), args.exact)
+    print_results(results)
+    save_json(OUTPUT_FILE, results)
+    print(f"Saved {OUTPUT_FILE} in {time.perf_counter() - start:.1f} s")
+
+
 if __name__ == "__main__":
-    rivers = [
-    {
-        "id": "padma",
-        "name": "Padma (Ganges)",
-        "bbox": [88.60, 23.22, 90.65, 24.45]
-    },
-    {
-        "id": "brahmaputra_jamuna",
-        "name": "Brahmaputra-Jamuna",
-        "bbox": [89.55, 23.75, 89.95, 25.95]
-    },
-    {
-        "id": "meghna",
-        "name": "Meghna",
-        "bbox": [90.50, 22.25, 91.15, 24.15]
-    },
-    {
-        "id": "surma",
-        "name": "Surma",
-        "bbox": [91.15, 24.45, 92.35, 25.05]
-    },
-    {
-        "id": "kushiyara",
-        "name": "Kushiyara",
-        "bbox": [91.15, 24.50, 92.45, 24.92]
-    },
-    {
-        "id": "teesta",
-        "name": "Teesta",
-        "bbox": [88.90, 25.45, 89.70, 26.25]
-    },
-    {
-        "id": "karnaphuli",
-        "name": "Karnaphuli",
-        "bbox": [91.78, 22.22, 91.90, 22.38]
-    },
-    {
-        "id": "buriganga",
-        "name": "Buriganga",
-        "bbox": [90.33, 23.66, 90.44, 23.78]
-    },
-    {
-        "id": "turag",
-        "name": "Turag",
-        "bbox": [90.28, 23.78, 90.42, 23.95]
-    },
-    {
-        "id": "shitalakkhya",
-        "name": "Shitalakkhya",
-        "bbox": [90.48, 23.56, 90.62, 23.86]
-    },
-    {
-        "id": "dhaleshwari",
-        "name": "Dhaleshwari",
-        "bbox": [89.85, 23.52, 90.48, 23.95]
-    },
-    {
-        "id": "gorai_madhumati_baleshwar",
-        "name": "Gorai-Madhumati-Baleshwar",
-        "bbox": [89.10, 21.85, 90.00, 23.95]
-    },
-    {
-        "id": "rupsa_pasur",
-        "name": "Rupsa-Pasur",
-        "bbox": [89.45, 21.75, 89.68, 22.85]
-    },
-    {
-        "id": "atrai",
-        "name": "Atrai",
-        "bbox": [88.55, 24.30, 89.45, 25.95]
-    },
-    {
-        "id": "sangu",
-        "name": "Sangu",
-        "bbox": [91.85, 21.30, 92.60, 22.20]
-    }
-    ]
-
-    baseline_window = ("2019-11-01", "2020-02-28")
-    recent_window = ("2025-11-01", "2026-02-28")
-
-    results = []
-
-    for r in rivers:
-        print(r)
-        results.append(
-            analyze_river(
-            river_id=r["id"],
-            name=r["name"],
-            bbox=r["bbox"],
-            baseline_range=baseline_window,
-            recent_range=recent_window,
-            )            
-        )
-
-    #print_results_1_to_3(results, baseline_window, recent_window)
-
-    # Optional: dump JSON if you want to pipe/save it to a file
-    with open("river_metrics.json", "w") as f:
-        json.dump(results, f, indent=2)
+    main()
