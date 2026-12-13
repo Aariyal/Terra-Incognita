@@ -65,12 +65,12 @@
   }
 
   function addWaterways(map) {
-    map.addSource("ww", { type: "geojson", data: ORIGIN + "/api/waterways.geojson?v=2", maxzoom: 13, tolerance: 0.4 });
+    map.addSource("ww", { type: "geojson", data: ORIGIN + "/api/waterways.geojson?v=" + CONFIG.version, maxzoom: 13, tolerance: 0.4 });
     ORDER.slice().reverse().forEach(function (key) {
       var c = BY_KEY[key], w = c.width;
       map.addLayer(lineLayer("ww-" + key, ["==", ["get", "cls"], key], {
         "line-color": c.colour,
-        "line-opacity": 0.95,
+        "line-opacity": ["case", ["==", ["get", "named"], 1], 0.95, 0.5],
         "line-width": ["interpolate", ["linear"], ["zoom"], 5, w * 0.6, 10, w * 1.4, 14, w * 3.2]
       }, c.minzoom));
     });
@@ -81,7 +81,7 @@
       { "line-color": "#111418", "line-opacity": 0.45, "line-width": ["interpolate", ["linear"], ["zoom"], 5, 3, 12, 6] }));
     map.addLayer(lineLayer("sel-feat", ["==", ["get", "osm_id"], NONE],
       { "line-color": SEL, "line-width": ["interpolate", ["linear"], ["zoom"], 5, 3, 12, 6] }));
-    map.addLayer({ id: "ww-labels", type: "symbol", source: "ww", minzoom: 10, filter: ["!=", ["get", "lbl"], ""],
+    map.addLayer({ id: "ww-labels", type: "symbol", source: "ww", minzoom: 10, filter: ["has", "lbl"],
       layout: { "symbol-placement": "line", "text-field": ["get", "lbl"], "text-font": ["Open Sans Regular"],
         "text-size": 11, "text-letter-spacing": 0.04 },
       paint: { "text-color": "#111418", "text-halo-color": "rgba(255,255,255,0.9)", "text-halo-width": 1.5 } });
@@ -90,6 +90,7 @@
   /* ---------- state and DOM ---------- */
   var map = null;
   var hidden = {};          // class key -> true when switched off
+  var namedOnly = false;
   var sel = null;           // { t: "feat", p: props } or { t: "group", G: group }
   var groupCache = {};
   var statusEl = $("#status");
@@ -133,7 +134,10 @@
     a.target = "_blank"; a.rel = "noopener"; a.textContent = String(p.osm_id);
     setField(v, "osm", null, a);
     setField(v, "source", "OpenStreetMap (ODbL)");
-    setField(v, "same", G ? G.n + " · " + fmtKm(G.km) + " mapped" : "");
+    setField(v, "same", G ? G.n + " · " + fmtKm(G.km) + " mapped" : (p.named ? "…" : ""));
+    $('[data-f="note"]', v).textContent = p.named
+      ? "This is a single OpenStreetMap line feature, not a complete river."
+      : "This river line has no name in OpenStreetMap. It is a single line feature, not a complete river.";
     var btn = $("#show-all");
     if (G && G.n > 1) {
       btn.hidden = false;
@@ -152,6 +156,7 @@
     setField(v, "n", String(G.n));
     setField(v, "km", fmtKm(G.km));
     setField(v, "types", typesText(G));
+    setField(v, "parts", G.parts > 1 ? G.parts + " (not connected end to end)" : "1");
     setField(v, "bn", G.bn.slice(0, 3).join(", "));
     setField(v, "en", G.en.slice(0, 3).join(", "));
     setField(v, "source", "OpenStreetMap (ODbL)");
@@ -262,8 +267,8 @@
   searchInput.addEventListener("focus", function () { if (searchInput.value.trim()) runSearch(); });
   searchInput.addEventListener("blur", function () { setTimeout(function () { resultsEl.hidden = true; }, 150); });
   searchInput.addEventListener("keydown", function (e) {
-    if (e.key === "ArrowDown") { e.preventDefault(); active = Math.min(active + 1, results.length - 1); renderResults(searchInput.value.trim()); }
-    else if (e.key === "ArrowUp") { e.preventDefault(); active = Math.max(active - 1, 0); renderResults(searchInput.value.trim()); }
+    if (e.key === "ArrowDown") { e.preventDefault(); if (!results.length) return; active = Math.min(active + 1, results.length - 1); renderResults(searchInput.value.trim()); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); if (!results.length) return; active = Math.max(active - 1, 0); renderResults(searchInput.value.trim()); }
     else if (e.key === "Enter" && results[active]) chooseGroup(results[active]);
     else if (e.key === "Escape") { searchInput.value = ""; closeResults(); }
   });
@@ -274,12 +279,15 @@
       var id = "ww-" + key;
       if (!map.getLayer(id)) return;
       map.setLayoutProperty(id, "visibility", hidden[key] ? "none" : "visible");
-      map.setFilter(id, ["==", ["get", "cls"], key]);
+      var f = ["==", ["get", "cls"], key];
+      map.setFilter(id, namedOnly ? ["all", f, ["==", ["get", "named"], 1]] : f);
     });
   }
   Array.prototype.forEach.call(document.querySelectorAll("input[data-cls]"), function (box) {
     box.addEventListener("change", function () { hidden[box.dataset.cls] = !box.checked; if (map) applyLayerState(); });
   });
+  var namedBox = $("#named-only");
+  if (namedBox) namedBox.addEventListener("change", function () { namedOnly = namedBox.checked; if (map) applyLayerState(); });
   $("#layers-toggle").addEventListener("click", function () {
     var body = $("#layers-body"), open = body.hidden;
     body.hidden = !open;
@@ -319,15 +327,26 @@
     });
     map.on("zoom", function () { zoomText = map.getZoom().toFixed(1); renderStatus(); });
 
-    map.on("mousemove", function (ev) {
+    var moveEvent = null, hoverId = NONE;
+    function onMove() {
+      var ev = moveEvent; moveEvent = null;
+      if (!ev) return;
       coordText = ev.lngLat.lat.toFixed(4) + "°N  " + ev.lngLat.lng.toFixed(4) + "°E";
-      var p = pick(ev.point, 4);
+      var p = pick(ev.point, 4), id = p ? p.osm_id : NONE;
       map.getCanvas().style.cursor = p ? "pointer" : "";
-      if (map.getLayer("hover")) map.setFilter("hover", ["==", ["get", "osm_id"], p ? p.osm_id : NONE]);
+      if (id !== hoverId && map.getLayer("hover")) { hoverId = id; map.setFilter("hover", ["==", ["get", "osm_id"], id]); }
       hoverText = p ? (p.name || p.en || p.bn || "Unnamed " + label(p.cls).toLowerCase()) : "";
       renderStatus();
+    }
+    map.on("mousemove", function (ev) {            // at most one hit-test per animation frame
+      var idle = !moveEvent; moveEvent = ev;
+      if (idle) requestAnimationFrame(onMove);
     });
-    map.on("mouseout", function () { coordText = "— hover the map —"; hoverText = ""; renderStatus(); });
+    map.on("mouseout", function () {
+      moveEvent = null; coordText = "— hover the map —"; hoverText = "";
+      if (hoverId !== NONE && map.getLayer("hover")) { hoverId = NONE; map.setFilter("hover", ["==", ["get", "osm_id"], NONE]); }
+      renderStatus();
+    });
     map.on("click", function (ev) {
       var p = pick(ev.point, 5);
       if (p) selectFeature(p); else clearSelection();

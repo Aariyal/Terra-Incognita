@@ -31,7 +31,13 @@
           <span class="cnt">{{ "{:,}".format(layer.count) }}</span>
         </label>
         {% endfor %}
-        <p class="note">Only named river line features are shown.</p>
+        <div class="sep"></div>
+        <label class="row">
+          <input type="checkbox" id="named-only">
+          <span>Named only</span>
+          <span class="cnt">{{ "{:,}".format(named) }}</span>
+        </label>
+        <p class="note">Rivers with no name in OpenStreetMap are drawn fainter.</p>
       </div>
     </div>
 
@@ -53,7 +59,7 @@
       <p class="eyebrow">Selected river</p>
       <h2>No river selected</h2>
       <p>Search for a name, or click a line on the map, to see its details here.</p>
-      <div class="callout">{{ "{:,}".format(total) }} named OpenStreetMap river line features are shown. Each feature is one mapped line, not a complete river.</div>
+      <div class="callout">{{ "{:,}".format(total) }} OpenStreetMap river line features are shown, {{ "{:,}".format(named) }} of them named. Each feature is one mapped line, not a complete river.</div>
       <div class="fields">
         {% for label in ["Type", "Name (Bangla)", "Name (English)", "Length of this feature", "OSM way", "Source"] %}
           {{ field(label) }}
@@ -64,7 +70,7 @@
     <section id="view-feature" hidden>
       <p class="eyebrow">Selected river</p>
       <h2 data-f="title"></h2>
-      <div class="callout">This is a single OpenStreetMap line feature, not a complete river.</div>
+      <div class="callout" data-f="note"></div>
       <button class="btn" type="button" id="show-all" hidden></button>
       <div class="fields">
         {{ field("Type", "type") }}
@@ -86,6 +92,7 @@
         {{ field("Features", "n") }}
         {{ field("Mapped length", "km") }}
         {{ field("Feature types", "types") }}
+        {{ field("Separate stretches", "parts") }}
         {{ field("Name (Bangla)", "bn", "bn") }}
         {{ field("Name (English)", "en") }}
         {{ field("Source", "source") }}
