@@ -32,12 +32,47 @@ nav a { color: var(--muted); text-decoration: none; padding: 4px 0; border-botto
 nav a:hover { color: var(--ink); }
 nav a[aria-current] { color: var(--ink); border-bottom-color: var(--accent); }
 
-.search { flex: 1; max-width: 620px; margin: 0 auto; position: relative; }
+.header-controls {
+  flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 12px;
+}
+.search { flex: 1; max-width: 440px; min-width: 180px; margin: 0; position: relative; }
 .search input {
   width: 100%; height: 40px; padding: 0 12px; font: inherit; font-size: 15px;
   color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; outline: none;
 }
 .search input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(22, 115, 255, .15); }
+.range-wrap { position: relative; flex: none; }
+.range-controls { display: flex; align-items: center; gap: 8px; }
+.range-bar {
+  display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 10px;
+  background: var(--bg); border: 1px solid var(--line); border-radius: 6px;
+}
+.range-bar:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(22, 115, 255, .15); }
+.range-bar.invalid { border-color: #c93b3b; box-shadow: 0 0 0 3px rgba(201, 59, 59, .14); }
+.range-label {
+  font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em;
+  color: var(--muted); white-space: nowrap; padding-right: 8px; border-right: 1px solid var(--line);
+}
+.range-bar input {
+  width: 92px; height: 100%; border: 0; background: transparent; color: var(--ink);
+  font: 13px ui-monospace, "SF Mono", Menlo, Consolas, monospace; text-align: center; outline: none; padding: 0;
+}
+.range-bar input::placeholder { color: var(--muted); opacity: .75; }
+.range-sep { color: var(--muted); font-size: 13px; user-select: none; }
+.range-run {
+  height: 40px; padding: 0 14px; border: 1px solid var(--accent); border-radius: 6px;
+  background: var(--accent); color: #ffffff; font: inherit; font-size: 13.5px; font-weight: 600;
+  cursor: pointer; white-space: nowrap;
+}
+.range-run:hover:not(:disabled) { filter: brightness(0.94); }
+.range-run:disabled { opacity: .6; cursor: wait; }
+.range-hint {
+  position: absolute; top: 46px; right: 0; z-index: 20; max-width: 420px;
+  background: var(--panel); border: 1px solid #e5b4b4; border-radius: 6px;
+  padding: 7px 11px; font-size: 12px; color: #9c2b2b; box-shadow: 0 6px 18px rgba(0, 0, 0, .1);
+}
+.range-hint.ok { border-color: #b7dfc5; color: #1d6b3b; }
+.range-hint[hidden] { display: none; }
 .results {
   position: absolute; top: 46px; left: 0; right: 0; z-index: 20; background: var(--panel);
   border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 6px 18px rgba(0, 0, 0, .1);
@@ -111,6 +146,9 @@ aside p { margin: 0 0 14px; color: var(--muted); }
 .btn:hover { background: var(--soft); }
 .btn[hidden] { display: none; }
 .btn.clear { margin-top: 14px; }
+.sat-block { margin-top: 18px; }
+.sat-eyebrow { margin: 0 0 8px; }
+.sat-note { margin: 8px 0 0; font-size: 12px; color: var(--muted); line-height: 1.45; }
 
 /* about page */
 .doc { max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; overflow: auto; }
@@ -121,13 +159,24 @@ aside p { margin: 0 0 14px; color: var(--muted); }
 .doc .num { text-align: right; font-variant-numeric: tabular-nums; }
 body:not(.page-map) { height: auto; min-height: 100%; }
 
+@media (max-width: 1120px) {
+  .site-header { flex-wrap: wrap; gap: 10px 14px; }
+  .header-controls { order: 3; flex-basis: 100%; justify-content: flex-start; }
+  .search { max-width: none; }
+}
+
 @media (max-width: 900px) {
-  .site-header { flex-wrap: wrap; gap: 8px 14px; padding: 10px 14px; }
-  .search { order: 3; flex-basis: 100%; max-width: none; }
+  .site-header { padding: 10px 14px; }
+  .header-controls { flex-wrap: wrap; gap: 8px; }
+  .search { flex-basis: 100%; }
+  .range-wrap { width: 100%; }
+  .range-controls { width: 100%; }
+  .range-bar { flex: 1; justify-content: space-between; min-width: 0; }
+  .range-bar input { width: 84px; flex: 1; max-width: 110px; }
   .layout { flex-direction: column; }
   aside { width: auto; height: 36%; border-left: 0; border-top: 1px solid var(--line); padding: 14px 16px; }
   .layers { width: 200px; }
 }
 
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.search input:focus-visible { outline: none; }
+.search input:focus-visible, .range-bar input:focus-visible { outline: none; }

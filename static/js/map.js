@@ -119,6 +119,52 @@
       .map(function (k) { return G.cls[k] + " " + label(k).toLowerCase(); }).join(", ");
   }
 
+  var satelliteMetrics = { recorded: false, rivers: {} };
+
+  function fmtPct(v) {
+    if (v === null || v === undefined) return "";
+    return (v > 0 ? "+" : "") + v + "%";
+  }
+  function fmtIsoShort(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+    return m ? (m[3] + "/" + m[2] + "/" + m[1]) : (iso || "");
+  }
+  function fillSatellite(view, riverId) {
+    var m = riverId && satelliteMetrics.rivers ? satelliteMetrics.rivers[riverId] : null;
+    if (!m) {
+      setField(view, "sat_period", "");
+      setField(view, "sat_ndti", "");
+      setField(view, "sat_area", "");
+      setField(view, "sat_drying", "");
+      var noteEl = $('[data-f="sat_note"]', view);
+      if (noteEl) {
+        noteEl.textContent = satelliteMetrics.recorded
+          ? "No satellite record matched this river."
+          : "Select Comparison Years and click Run to record satellite metrics.";
+      }
+      return;
+    }
+    var p = m["1_pollution"] || {}, s = m["2_shrinking"] || {}, d = m["3_drying"] || {};
+    var periodTxt = (satelliteMetrics.comparison_start && satelliteMetrics.comparison_end)
+      ? (fmtIsoShort(satelliteMetrics.comparison_start) + " – " + fmtIsoShort(satelliteMetrics.comparison_end))
+      : "Recorded";
+    setField(view, "sat_period", periodTxt);
+    var ndtiTxt = (p.baseline_ndti != null && p.recent_ndti != null)
+      ? (p.baseline_ndti + " → " + p.recent_ndti + (p.ndti_change_pct != null ? " (" + fmtPct(p.ndti_change_pct) + ")" : ""))
+      : "";
+    setField(view, "sat_ndti", ndtiTxt);
+    var areaTxt = (s.baseline_area_km2 != null && s.recent_area_km2 != null)
+      ? (s.baseline_area_km2 + " → " + s.recent_area_km2 + " km²" + (s.water_area_change_pct != null ? " (" + fmtPct(s.water_area_change_pct) + ")" : ""))
+      : "";
+    setField(view, "sat_area", areaTxt);
+    var dryTxt = d.mean_seasonal_months != null ? (d.mean_seasonal_months + " months/yr") : "";
+    setField(view, "sat_drying", dryTxt);
+    var noteEl2 = $('[data-f="sat_note"]', view);
+    if (noteEl2) {
+      noteEl2.textContent = "Recorded from satellite_test_data.py (" + m.name + ", " + m.scale_m + " m pixels).";
+    }
+  }
+
   function fillFeature(p, G) {
     var v = views.feat;
     var title = p.name || p.bn || p.en || ("Unnamed " + label(p.cls).toLowerCase());
@@ -135,6 +181,7 @@
     setField(v, "osm", null, a);
     setField(v, "source", "OpenStreetMap (ODbL)");
     setField(v, "same", G ? G.n + " · " + fmtKm(G.km) + " mapped" : (p.named ? "…" : ""));
+    fillSatellite(v, p.river_id || (G && G.river_id));
     $('[data-f="note"]', v).textContent = p.named
       ? "This is a single OpenStreetMap line feature, not a complete river."
       : "This river line has no name in OpenStreetMap. It is a single line feature, not a complete river.";
@@ -160,6 +207,7 @@
     setField(v, "bn", G.bn.slice(0, 3).join(", "));
     setField(v, "en", G.en.slice(0, 3).join(", "));
     setField(v, "source", "OpenStreetMap (ODbL)");
+    fillSatellite(v, G.river_id);
   }
 
   function getGroup(i) {
@@ -272,6 +320,162 @@
     else if (e.key === "Enter" && results[active]) chooseGroup(results[active]);
     else if (e.key === "Escape") { searchInput.value = ""; closeResults(); }
   });
+
+  /* ---------- comparison years range (DD/MM/YYYY) + Run ---------- */
+  var rangeBar = $("#comparison-years"), rangeStartEl = $("#range-start"), rangeEndEl = $("#range-end"),
+      rangeHintEl = $("#range-hint"), rangeRunBtn = $("#range-run");
+  function refreshSelectedSidebar() {
+    if (!sel) return;
+    if (sel.t === "group") fillGroup(sel.G);
+    else if (sel.t === "feat") {
+      var g = sel.p.g >= 0 ? groupCache[Number(sel.p.g)] : null;
+      fillFeature(sel.p, g || null);
+    }
+  }
+  fetch("/api/satellite/metrics").then(function (r) { return r.ok ? r.json() : null; }).then(function (m) {
+    if (m && m.rivers) {
+      satelliteMetrics = m;
+      refreshSelectedSidebar();
+    }
+  }).catch(function () {});
+
+  if (rangeStartEl && rangeEndEl) {
+    var MIN_TIME = Date.UTC(2017, 0, 1);
+    var MAX_TIME = Date.UTC(2026, 10, 30);
+    var lastValid = { start: Date.UTC(2023, 0, 1), end: Date.UTC(2026, 10, 30) };
+
+    function fmtDateDMY(ms) {
+      var d = new Date(ms);
+      var dd = String(d.getUTCDate()).padStart(2, "0");
+      var mm = String(d.getUTCMonth() + 1).padStart(2, "0");
+      var yyyy = d.getUTCFullYear();
+      return dd + "/" + mm + "/" + yyyy;
+    }
+    function fmtDateISO(ms) {
+      var d = new Date(ms);
+      var dd = String(d.getUTCDate()).padStart(2, "0");
+      var mm = String(d.getUTCMonth() + 1).padStart(2, "0");
+      var yyyy = d.getUTCFullYear();
+      return yyyy + "-" + mm + "-" + dd;
+    }
+    function parseDMY(str) {
+      var m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec((str || "").trim());
+      if (!m) return null;
+      var dd = Number(m[1]), mm = Number(m[2]), yyyy = Number(m[3]);
+      if (mm < 1 || mm > 12 || dd < 1 || dd > 31) return null;
+      var ms = Date.UTC(yyyy, mm - 1, dd);
+      var check = new Date(ms);
+      if (check.getUTCFullYear() !== yyyy || check.getUTCMonth() !== mm - 1 || check.getUTCDate() !== dd) return null;
+      return ms;
+    }
+    function autoSlash(el) {
+      var digits = el.value.replace(/\D/g, "").slice(0, 8);
+      var out = digits;
+      if (digits.length > 4) out = digits.slice(0, 2) + "/" + digits.slice(2, 4) + "/" + digits.slice(4);
+      else if (digits.length > 2) out = digits.slice(0, 2) + "/" + digits.slice(2);
+      if (el.value !== out) el.value = out;
+    }
+    function publishRange() {
+      window.comparisonYears = {
+        start: fmtDateDMY(lastValid.start),
+        end: fmtDateDMY(lastValid.end),
+        startISO: fmtDateISO(lastValid.start),
+        endISO: fmtDateISO(lastValid.end)
+      };
+      document.dispatchEvent(new CustomEvent("comparison-years-change", { detail: window.comparisonYears }));
+    }
+    function setRangeNotice(msg, isOk) {
+      rangeBar.classList.toggle("invalid", !!msg && !isOk);
+      rangeHintEl.classList.toggle("ok", !!isOk);
+      if (msg) { rangeHintEl.textContent = msg; rangeHintEl.hidden = false; }
+      else { rangeHintEl.hidden = true; rangeHintEl.textContent = ""; }
+    }
+    function validateLive() {
+      var sRaw = rangeStartEl.value.trim(), eRaw = rangeEndEl.value.trim();
+      var sMs = sRaw.length === 10 ? parseDMY(sRaw) : null;
+      var eMs = eRaw.length === 10 ? parseDMY(eRaw) : null;
+      if ((sRaw.length === 10 && sMs === null) || (eRaw.length === 10 && eMs === null)) {
+        setRangeNotice("Use valid DD/MM/YYYY dates.", false);
+        return false;
+      }
+      if ((sMs !== null && (sMs < MIN_TIME || sMs > MAX_TIME)) || (eMs !== null && (eMs < MIN_TIME || eMs > MAX_TIME))) {
+        setRangeNotice("Dates must be between 01/01/2017 and 30/11/2026.", false);
+        return false;
+      }
+      if (sMs !== null && eMs !== null && sMs > eMs) {
+        setRangeNotice("Start date must be on or before end date.", false);
+        return false;
+      }
+      setRangeNotice("", false);
+      if (sMs !== null && eMs !== null) {
+        lastValid.start = sMs;
+        lastValid.end = eMs;
+        publishRange();
+      }
+      return true;
+    }
+    function commitRange(changedEl) {
+      var sMs = parseDMY(rangeStartEl.value);
+      var eMs = parseDMY(rangeEndEl.value);
+      if (sMs === null) sMs = lastValid.start;
+      if (eMs === null) eMs = lastValid.end;
+      sMs = Math.max(MIN_TIME, Math.min(MAX_TIME, sMs));
+      eMs = Math.max(MIN_TIME, Math.min(MAX_TIME, eMs));
+      if (sMs > eMs) {
+        if (changedEl === rangeStartEl) eMs = sMs;
+        else sMs = eMs;
+      }
+      lastValid.start = sMs;
+      lastValid.end = eMs;
+      rangeStartEl.value = fmtDateDMY(sMs);
+      rangeEndEl.value = fmtDateDMY(eMs);
+      setRangeNotice("", false);
+      publishRange();
+    }
+
+    [rangeStartEl, rangeEndEl].forEach(function (el) {
+      el.addEventListener("input", function () { autoSlash(el); validateLive(); });
+      el.addEventListener("blur", function () { commitRange(el); });
+      el.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter") { commitRange(el); el.blur(); }
+      });
+    });
+    if (rangeRunBtn) {
+      rangeRunBtn.addEventListener("click", function () {
+        commitRange(rangeEndEl);
+        var startISO = fmtDateISO(lastValid.start);
+        var endISO = fmtDateISO(lastValid.end);
+        if (startISO.slice(0, 7) === endISO.slice(0, 7)) {
+          setRangeNotice("Change months so start and end fall in different months.", false);
+          return;
+        }
+        rangeRunBtn.disabled = true;
+        rangeRunBtn.textContent = "Running…";
+        setRangeNotice("Querying Google Earth Engine…", true);
+        fetch("/api/satellite/run", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ start: startISO, end: endISO })
+        }).then(function (r) {
+          return r.json().then(function (body) { return { ok: r.ok, body: body }; });
+        }).then(function (res) {
+          if (!res.ok || !res.body.ok) {
+            setRangeNotice((res.body && res.body.error) || "Failed to run satellite_test_data.py.", false);
+            return;
+          }
+          satelliteMetrics = res.body;
+          refreshSelectedSidebar();
+          setRangeNotice("Recorded satellite metrics for " + fmtDateDMY(lastValid.start) + " – " + fmtDateDMY(lastValid.end) + ".", true);
+        }).catch(function (err) {
+          setRangeNotice("Failed to run satellite_test_data.py: " + err.message, false);
+        }).finally(function () {
+          rangeRunBtn.disabled = false;
+          rangeRunBtn.textContent = "Run";
+        });
+      });
+    }
+    publishRange();
+  }
 
   /* ---------- layer panel ---------- */
   function applyLayerState() {

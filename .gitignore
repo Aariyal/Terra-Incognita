@@ -1,3 +1,10 @@
 .venv/
 ne_10m_admin_0_countries.geojson:Zone.Identifier
 /scripts/ne_10m_admin_0_countries.geojson
+node_modules/
+.env
+.env.local
+public/assets/aistudio/*.json
+*.key.json
+river_cache.json
+river_metrics.json

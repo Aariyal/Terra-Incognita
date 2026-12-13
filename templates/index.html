@@ -7,11 +7,31 @@
 {% block body_class %}page-map{% endblock %}
 
 {% block header_middle %}
-  <div class="search">
-    <input id="search" type="search" autocomplete="off"
-           placeholder="Search for a river (English or বাংলা)…"
-           aria-label="Search rivers">
-    <div id="results" class="results" role="listbox" hidden></div>
+  <div class="header-controls">
+    <div class="search">
+      <input id="search" type="search" autocomplete="off"
+             placeholder="Search for a river (English or বাংলা)…"
+             aria-label="Search rivers">
+      <div id="results" class="results" role="listbox" hidden></div>
+    </div>
+    <div class="range-wrap">
+      <div class="range-controls">
+        <div class="range-bar" id="comparison-years" role="group" aria-labelledby="comparison-years-label">
+          <span id="comparison-years-label" class="range-label">Comparison Years</span>
+          <input id="range-start" type="text" inputmode="numeric" maxlength="10" autocomplete="off"
+                 value="01/01/2023" placeholder="DD/MM/YYYY"
+                 aria-label="Comparison Years start date in DD/MM/YYYY format"
+                 title="Start date (01/01/2017 – 30/11/2026)">
+          <span class="range-sep" aria-hidden="true">–</span>
+          <input id="range-end" type="text" inputmode="numeric" maxlength="10" autocomplete="off"
+                 value="30/11/2026" placeholder="DD/MM/YYYY"
+                 aria-label="Comparison Years end date in DD/MM/YYYY format"
+                 title="End date (01/01/2017 – 30/11/2026)">
+        </div>
+        <button id="range-run" type="button" class="range-run" title="Run satellite analysis for selected Comparison Years">Run</button>
+      </div>
+      <div id="range-hint" class="range-hint" role="alert" hidden></div>
+    </div>
   </div>
 {% endblock %}
 
@@ -81,6 +101,16 @@
         {{ field("OSM way", "osm") }}
         {{ field("Source", "source") }}
       </div>
+      <div class="sat-block" data-sat>
+        <p class="eyebrow sat-eyebrow">Satellite metrics</p>
+        <div class="fields">
+          {{ field("Comparison period", "sat_period") }}
+          {{ field("Pollution (NDTI)", "sat_ndti") }}
+          {{ field("Water area", "sat_area") }}
+          {{ field("Seasonal drying (JRC)", "sat_drying") }}
+        </div>
+        <p class="sat-note" data-f="sat_note">Change Comparison Years and click Run to record satellite metrics.</p>
+      </div>
       <button class="btn clear" type="button">Clear selection</button>
     </section>
 
@@ -96,6 +126,16 @@
         {{ field("Name (Bangla)", "bn", "bn") }}
         {{ field("Name (English)", "en") }}
         {{ field("Source", "source") }}
+      </div>
+      <div class="sat-block" data-sat>
+        <p class="eyebrow sat-eyebrow">Satellite metrics</p>
+        <div class="fields">
+          {{ field("Comparison period", "sat_period") }}
+          {{ field("Pollution (NDTI)", "sat_ndti") }}
+          {{ field("Water area", "sat_area") }}
+          {{ field("Seasonal drying (JRC)", "sat_drying") }}
+        </div>
+        <p class="sat-note" data-f="sat_note">Change Comparison Years and click Run to record satellite metrics.</p>
       </div>
       <button class="btn clear" type="button">Clear selection</button>
     </section>
