@@ -22,13 +22,11 @@ class AppTests(unittest.TestCase):
     def test_all_river_features_are_served(self):
         r = self.client.get("/api/waterways.geojson", headers={"Accept-Encoding": "gzip"})
         data = json.loads(gzip.decompress(r.data))
-        self.assertEqual(len(data["features"]), 6790)
+        self.assertEqual(len(data["features"]), 153)
         self.assertTrue(all(f["properties"]["cls"] == "river" for f in data["features"]))
 
     def test_data_comes_from_the_downloaded_geojson(self):
-        import zipfile
-        with zipfile.ZipFile(dying_rivers.DATA / "bangladesh-waterways-geojson.zip") as zf:
-            src = json.load(zf.open(next(n for n in zf.namelist() if n.endswith(".geojson"))))
+        src = json.loads((dying_rivers.DATA / "bangladesh-waterways.geojson").read_text(encoding="utf-8"))
         rivers = [f for f in src["features"] if f["properties"]["waterway_class"] == "river"]
         self.assertEqual(len(rivers), len(self.store["features"]))
         self.assertEqual(sum(1 for f in rivers if f["properties"]["name"] or f["properties"]["name_en"]

@@ -5,12 +5,12 @@
   <h1>About the data</h1>
 
   <h2>Rivers</h2>
-  <p>The map shows <strong>{{ "{:,}".format(total) }}</strong> OpenStreetMap river line features in Bangladesh, <strong>{{ "{:,}".format(named) }}</strong> of which have a name (grouped into {{ "{:,}".format(groups) }} names). Each feature is one mapped line segment (an OSM way), not a complete river: a long river is usually many features.</p>
+  <p>The map shows <strong>{{ total | comma }}</strong> OpenStreetMap river line features in Bangladesh, <strong>{{ named | comma }}</strong> of which have a name (grouped into {{ groups | comma }} names). Each feature is one mapped line segment (an OSM way), not a complete river: a long river is usually many features.</p>
   <table>
     <thead><tr><th>Type</th><th class="num">Features</th></tr></thead>
     <tbody>
       {% for label, count in layers %}{% if count %}
-      <tr><td>{{ label }}</td><td class="num">{{ "{:,}".format(count) }}</td></tr>
+      <tr><td>{{ label }}</td><td class="num">{{ count | comma }}</td></tr>
       {% endif %}{% endfor %}
     </tbody>
   </table>

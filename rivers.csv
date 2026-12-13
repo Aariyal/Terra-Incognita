@@ -1,535 +1,103 @@
 osm_id,name,name_en,name_bn,length_km
 24226201,তুরাগ নদী,Turag River,তুরাগ নদী,14.04
-26002882,গড়াই-মধুমতি নদী,Gorai-Madhumati River,,79.28
-28800388,Gangadhar,,,45.26
-28800435,Gangadhar,,,17.91
-28801730,Wang Chhu,Wang Chhu River,,93.21
-28801794,Dharla,,,27.08
-30667147,হালদা নদী,Halda River,হালদা নদী,36.58
+26002882,গড়াই-মধুমতি নদী,Gorai-Madhumati River,,79.28
 30668856,কর্ণফুলী নদী,Karnaphuli River,কর্ণফুলী নদী,61.81
-31159485,চিলাই নদী,Chilai River,চিলাই নদী,23.72
-31159486,বালু নদী,Balu River,বালু নদী,31.61
-31159487,পারুলী নদী,Paruli River,পারুলী নদী,14.45
-44367137,Mathabhanga River,,,20.49
-44768753,Wahrew,,,9.02
 44851542,Teesta River,Teesta River,তিস্তা নদী,23.28
-44882486,Shari River,,,32.09
-44882516,Barāk River,Barak River,,28.61
 45424761,সুরমা নদী,Surma River,সুরমা নদী,43.29
 45424770,সুরমা নদী,Surma River,সুরমা নদী,43.92
-45424869,Gowain,,,10.07
-45424889,Gowain,,,9.61
 45425001,সুরমা নদী,Surma River,সুরমা নদী,59.32
 45425042,সুরমা নদী,Surma River,সুরমা নদী,111.01
-45425107,কুশিয়ারা নদী,Kushiyara River,,50.34
-45425289,কুশিয়ারা নদী,Kushiyara River,,25.83
-45425290,কুশিয়ারা নদী,Kushiyara River,কুশিয়ারা নদী,54.82
+45425107,কুশিয়ারা নদী,Kushiyara River,,50.34
+45425289,কুশিয়ারা নদী,Kushiyara River,,25.83
+45425290,কুশিয়ারা নদী,Kushiyara River,কুশিয়ারা নদী,54.82
 45425548,মেঘনা নদী,Meghna River,মেঘনা নদী,19.6
-48492816,বংশী নদী,Bangshi River,বংশী নদী,73.05
-55081354,Dahuk River,,,15.95
-55488081,দুধকুমার নদী,Torsa River,তোর্ষা নদী,48.82
-62113458,বড়াল নদী,Boral River,বড়াল নদী,30.57
-69233359,Mahananda River,,,32.14
 82854638,পদ্মা,Padma,পদ্মা,109.66
 82854640,পদ্মা,Padma,পদ্মা,119.56
-95894946,Jalangi,,,272.75
-97817505,Jaldhaka,,,13.63
-97817513,Jaldhaka,,,31.4
-101122976,Basheay River,,,16.45
-101359398,সুতিয়া নদী,Sutia River,,55.37
-101459731,Aymon River,,আয়মন নদী,21.05
-102149753,Ichamati,Ichamati River,,85.43
-102149972,Ichamati,Ichamati River,ইছামতী নদী,49.42
-110534223,Simsang Someshwari River,,,147.53
+101999102,শীতলক্ষ্যা নদী,Shitalakkhya River,শীতলক্ষ্যা নদী,64.62
 119373978,ব্রহ্মপুত্র নদী,Brahmaputra River,,65.0
 126408661,সাঙ্গু নদী,Sangu River,সাঙ্গু নদী,85.52
-126774196,Haribhanga,,,43.32
 129649032,Teesta,Teesta River,তিস্তা নদী,16.8
-133297831,Punarbhaba River,Punarbhaba River,,39.21
-133297833,Punarbhaba,,,15.06
-133753839,Kangsha River,,,156.04
-133755855,Umgot,,,23.91
-133807038,River Khowai,,খোয়াই নদী,137.74
-134079134,Mahananda River,,,53.22
-134410486,Torsa river,Torsa River,তোর্ষা নদী,13.75
-134497857,Lubha,,,32.76
 136383902,ব্রহ্মপুত্র,Brahmaputra River,,54.92
-138303222,কুশিয়ারা নদী,Kushiyara River,,29.72
-138303223,Manu,,,19.29
-138303225,Manu,,,22.42
-142214393,কালিগঙ্গা নদী,Kaliganga River,কালিগঙ্গা নদী,58.71
-145750052,Ichamati,Ichamati River,ইছামতী নদী,20.31
-154887673,Bangladesh - India,,বাংলাদেশ - ভারত,7.14
+138303222,কুশিয়ারা নদী,Kushiyara River,,29.72
 154887677,Atrai River,Atrai River,আত্রেই,132.89
-155164843,Ichamati,Ichamati River,ইছামতী নদী,18.56
-160915810,Haora,,,2.96
-160915837,Ghorautra River,,,32.63
-160915840,Katakhal,,,7.66
-161860530,বড়াল নদী,Boral River,বড়াল নদী,112.72
-167237578,Muhuri River,,,62.5
-167237595,ফেনী নদী,Feni River,,23.41
-169841139,ঘাঘট নদী,Ghaghot River,ঘাঘট নদী,83.05
-169974182,যাদুকাটা নদী,Jadukata River,যাদুকাটা নদী,9.96
-174176133,Selonia River,,,21.49
-174176184,Selonia River,,,43.31
-174635633,Haora,,,0.65
-174635634,Haora,,,12.91
-174635641,Titas River,,তিতাস নদী,19.35
-174640970,Dakatia River,,,10.13
-175792581,Tangon River,,,38.08
-184574146,Morrichap River,,,46.94
 198715293,আত্রাই নদী,Atrai River,,53.75
 206506485,পদ্মা,Padma,পদ্মা,19.24
-216713056,river-01,,,1.14
-217292853,River-117-to-118,,,3.29
-217292858,River-187,,,0.25
-217292862,River-61-to-112,,,8.94
-217292863,River-76-to-77,,,4.24
-217292864,River-78-103-104,,,7.3
-223056042,নড়াই নদী,Narai River,,1.75
-223056618,নড়াই নদীর,Narai River,,2.25
-226207288,Manu River,,,40.16
-226850941,Gopla River,,গোপলা নদী,44.8
-229548432,যমুনাশ্বেরী নদী,,,61.27
-230302821,বংশী নদী,Banshi River,,46.17
-231316206,ঝিনাই নদী ও বংশী নদী,Jinhai River & Banshi River,ঝিনাই নদী ও বংশী নদী,24.03
 232252697,যমুনা নদী,Jamuna River,যমুনা নদী,193.75
 232252698,Brahmaputra,,,100.89
 232252699,Teesta,,,43.41
-232352365,Prokalpo,,,7.52
-232673996,Magra River,,,22.69
-232952923,Bhogai River,,,57.68
-232954981,Kharia River,,,23.13
-234281096,Louhajang River,,,19.85
-234291266,করতোয়া নদী,Karotoya River,করতোয়া নদী,60.5
-235153629,ছোট যমুনা নদী,Little Jamuna River,ছোট যমুনা নদী,71.66
-237377854,মগরা নদী,Mogra River,মগরা নদী,27.36
-238211463,ডাকাতিয়া নদী,Dakatia River,ডাকাতিয়া নদী,68.32
-238211464,ডাকাতিয়া নদী,Dakatia River,,49.31
-239063435,ভৈরব নদ,Bhairab,,84.19
-239444021,Louhojong,,,45.79
-239809732,Bangladesh - India,,বাংলাদেশ - ভারত,9.52
-239809734,Mahananda,,,79.69
-239811380,নবগঙ্গা নদী,Naboganga River,নবগঙ্গা নদী,28.02
-240065911,Banar River,,,13.48
 243667207,যমুনা নদী,Jamuna River,যমুনা নদী,82.71
-243696543,করতোয়া নদী,Karatoya River,,70.66
-244531804,Chengi River,,চেঙ্গী নদী,18.4
-244532053,Chengi River,,চেঙ্গী নদী,5.2
-244539558,Chengi River,,চেঙ্গী নদী,36.44
-248096312,Tangon River,,টাংগন নদী,4.11
-249159949,Noboganga,,,30.62
-249331696,Betna River,,,22.14
-251916223,Malijhi River,,,18.23
-251916596,Malijhi River,,,30.05
-253287060,Palong River,,,33.86
-254529547,বাঙ্গালী নদী,Bengali River,বাঙ্গালী নদী,146.18
-254818776,Gumani River,,,12.83
-254818826,Gumani River,,,15.35
-254818843,Gumani River,,,1.52
-254819324,Gumani River,,,12.44
 254893151,Dhaleswari River,,,12.43
-255332935,Ariāl Khan River,,,37.54
-256027134,Surma branch river,,,57.45
-256726073,Jinjiram River,,,15.5
-257348356,পুরাতন ব্রহ্মপুত্র,Old Bhramaputra,,33.88
-257358434,নরসুন্দা নদী,Norosunda River,,20.27
-257617740,হালদা নদী,Halda River,,16.6
-257617991,Halda River,,,10.21
-257618058,হালদা নদী,Halda River,,4.29
 257755668,Sangu Nodi,,,17.35
-257758107,রেমাক্রি খাল,Remakri Canal,রেমাক্রি খাল,8.81
 257758517,সাঙ্গু নদী,Sangu River,সাঙ্গু নদী,20.03
-259163497,বাকখালী নদী,Bakkhali River,বাকখালী নদী,63.26
-259726789,কুমার নদ,Kumar Nod,কুমার নদ,33.73
-259728660,Nabagonga River,,,23.12
-261996667,Trimohini River,,,28.69
-262003137,সতী নদী,Soti Nodi,,22.4
-264130514,saldo river,,,14.92
-273254436,মৃগী নদী,Mrigi River,মৃগী নদী,17.67
-279113534,Kumarir Chara,,,37.75
-279115903,মাতামুহুরী নদী,Matamuhuri River,,58.56
-280495427,ঘাঘট নদী,Ghaghot River,ঘাঘট নদী,122.21
-283881286,Ichamati,Ichamati River,ইছামতী নদী,4.96
-283881288,Kodalia River,,কোদালিয়া নদী,38.72
-287968347,galachipa river,,,10.4
 288284422,মেঘনা নদী,Meghna River,মেঘনা নদী,9.12
 288284424,মেঘনা নদী,Meghna River,মেঘনা নদী,47.6
 288284425,মেঘনা নদী,Meghna River,মেঘনা নদী,24.96
 288288167,পদ্মা,Padma,পদ্মা,20.24
 288288169,মধুমতি,Madhumoti,,91.65
-301613376,Dhepa,,,41.56
-301613378,Punarbhaba,,,13.07
-316981747,Shamarchar Akhra Khal,,,2.18
 321520913,ব্রহ্মপুত্র,Brahmaputra River,,9.96
-328157266,conection,,,2.76
-328158818,মাথাভাঙ্গা,Mathavanga,,74.29
-328249976,নাগর নদী,Nagri River,নাগর নদী,119.58
-332673593,বুড়িশ্বর নদী,Burishwar River,বুড়িশ্বর নদী,79.63
-332673598,Golacipa River,,,33.31
-335098280,Gachua River,,গাছুয়া নদী,2.33
-335101334,Gachua River,,গাছুয়া নদী,0.49
-335289413,Megna River,,,1.01
-336577330,Vhadra River,,,0.92
-336577332,Vhadra River,,,1.4
-336577710,Vhadra River,,,2.65
-337081762,পুরাতন ব্রহ্মপুত্র নদী,Old Brahmaputra River,পুরাতন ব্রহ্মপুত্র নদী,24.94
-340749719,Jangalia River,,জাঙ্গালিয়া নদী,20.84
-345544798,কর্ণতলী নদী,Karnatali River,কর্ণতলী নদী,12.4
-347676470,হুরাসাগর নদী,Hurasagor River,হুরাসাগর নদী,29.37
-352905053,Magra River,,,4.17
-353059335,Someshwari River,,,6.55
-363489856,Karatoya River,Karatoya River,করতোয়া নদী,56.03
-363493205,Talma River,,,36.68
-363499894,পাথরাজ নদী,,,6.69
-363506502,Karatoya,,,9.79
-367364919,Bil Padma River (বিল পদ্মা),,,40.77
-370557796,করতোয়া নদী,Karatoya River,,11.46
-370585411,করতোয়া নদী,,,27.38
-382682333,Dholai River,,,46.03
 383266789,পদ্মা,Padma,পদ্মা,46.2
-387078868,পাগলা নদী,Pagla river,,72.65
 390976143,Atrai,,,5.12
-393171454,Saluka,,,3.2
-393184001,হারাবতি নদী | HARABOTI RIVAR,,,32.03
-393617448,Shri,,,5.33
-393648518,Tulshi Gonga River,,,36.72
-397702430,Raimangal,,,16.22
-398069838,নাগদা নদী,Nagda River,নাগদা নদী,5.55
-398406274,Ichamati,Ichamati River,ইছামতী নদী,49.15
-399525658,পিয়াইন নদী,Piyain River,পিয়াইন নদী,4.1
-403108136,Kajla,,,6.98
-406212306,বৈরান নদী,Boiran Nodi,বৈরান নদী,37.23
-409905062,ঝিনাই নদী,Jhinai River,,103.95
-424888079,Titas River,,,27.82
-432047440,নতুন খাল,,,3.94
-434319932,Katakhal,,,3.05
-436834747,Betraboty,,,0.37
-436839726,Louhajang River,,,11.78
-436982679,Betraboty,,,1.38
-436982806,Betraboty,,,0.25
-438426413,Brahmoputro,,,8.71
 438859570,ব্রহ্মপুত্র,Brahmaputra,,2.85
-441385531,Khirak River,,,8.97
 445528867,যমুনা নদী,Jamuna River,,50.54
-447799837,Atharobaki River,,,6.01
-447801218,Katakhali River কাটাখালী নদী,Katakhali River,,5.15
-449523481,Katakhali River কাটাখালী নদী,Kathakhali River,,10.38
-450636685,Chel Akhali River,,,43.51
-450636689,ইছামতি নদী,Ichhamoti River,ইছামতি নদী,26.49
-451041097,Isamathi River,,,39.18
-454692939,Kaliganga,,,18.64
-462700229,Joypara - Hazratpur Khal,,,1.13
-468430649,Dulahazra Boga Chari River,,,15.0
-469003425,বংশী নদী,Bongshai River,বংশী নদী,50.24
-470419907,Borochora,,,13.84
-480816497,Khirak River,,,0.78
-484348101,Titas River,,,23.45
 484881097,যমুনা নদী,Jamuna River,,8.43
 484881099,যমুনা নদী,Jamuna River,,23.47
-490275159,কার্তিকপুর-জয়পাড়া খাল,Kartikpur-Joypara Khal,,4.8
-490385439,HOLER BAZAR KHAL,,,4.54
-491840339,Gowain,,,15.24
-497871946,Barashiya Nodi,,,47.04
-506700924,কাটাখালী নদী Katakhali River,Katakhali River,,2.79
-509355898,Gidari,,,29.45
-512561909,হাঁড়ি ধোয়া নদী,,,7.44
-516982285,করতোয়া নদী,Karotoya River,করতোয়া নদী,16.53
-517178089,Labangaboti,,,9.17
 517236673,যমুনা নদী,Jamuna River,যমুনা নদী,13.96
-517238633,যমুনা নদীর পাড়,Bank River Jamuna,,7.02
-518526801,ইছামতি নদী,Ichhamoti River,ইছামতি নদী,73.71
-518808959,কাজিবাছা নদী,Kajibacha,কাজিবাছা নদী,2.08
-520630327,Macchadona Khal,,,1.3
-520630328,Macchadona Khal,,,0.16
-520630469,Macchadona Khal,,,0.3
-520634096,Macchadona Khal,,,0.32
 520967009,যমুনা নদী,Jamuna River,,1.79
 520967011,যমুনা নদী,Jamuna River,,2.66
-521266547,Dalai River,,,33.94
-522161772,Chatal River,,,16.53
-524137703,Dhepa River,,,4.22
-524564304,Dead River,,,3.57
 526238711,আত্রাই,Atrai,আত্রাই,7.73
-526797564,Daleshwari,,,4.88
-527443621,Reju Canal,,,3.74
-527726617,Modhur Chhora,,,13.35
 528438966,কর্ণফুলী নদী,Karnaphuli River,,3.01
-528452453,ঝিনাইকুঁড়ি নদী,,"বােদা, পঞ্চগড় ৫০১০, রংপুর বিভাগ, বাংলাদেশ",0.8
-530306794,Khawthlangtuipui,,,63.7
-530534397,Tangon River,,টাংগন নদী,38.07
-530851722,ভৈরব,Bhairab,ভৈরব,66.03
-530855149,Bhairab,,ভৈরব,39.84
-531174986,Punarbhava river,,,27.75
-532051858,Punarbhaba,,,23.81
-532209566,Arjun Dara,,,9.6
-532265906,Halhaliya river,,,2.14
-535260298,Punarbhaba,,,18.63
-535262735,Punarbhaba,,,0.58
-537057165,পুনর্ভবা,Punarbhaba,,11.75
-537071627,বড়াল নদী,,,23.29
-537135329,Punarbhava river,,,26.33
 537492274,আত্রাই,Atrai,আত্রাই,37.01
-537906783,Aliajuri River,,অলিয়াজুরী নদী,0.92
-537906784,Aliajuri River,,অলিয়াজুরী নদী,0.27
-537906785,Aliajuri River,,অলিয়াজুরী নদী,0.4
-537906786,Aliajuri River,,অলিয়াজুরী নদী,1.17
-537906787,Aliajuri River,,অলিয়াজুরী নদী,0.96
-538223990,কুঁজো খাল,,,4.99
-538224893,কুঁজো খাল,,,1.12
-538228005,নাগর খাল,Nagar-Kanal,,3.51
-539138188,ইছামতি নদী,Ichhamoti River,ইছামতি নদী,11.79
-539142417,ইছামতি নদী,Ichhamoti River,ইছামতি নদী,47.35
 539853761,বলেশ্বরী নদী,Boleshwary River,বলেশ্বরী নদী,10.97
 540364385,Atrai river,,,0.68
-541818315,Fulkumar River,,,10.96
-542069319,Cheka Dara River,,,11.83
-542488589,Punarvabha RIver,,,6.27
-543357698,Shalki River,,,5.03
-546192374,Mahananda River,,,15.2
-546491065,কাটাখালী নদী Katakhali River,Katakhali River,,1.85
-547166489,Nabaganga River,,,13.39
-547166490,Nabaganga River,,,24.59
-547222467,Chitra River,,,62.69
-548672138,Tangon River,,,20.92
-549191290,বিষখালী নদী,Bishkhali,বিষখালী নদী,22.28
-549358132,Mayur,,ময়ূর,9.22
-550166488,বেগবতী নদী,,,34.83
-550203984,Bhairab River,,,38.29
-550562450,হাতিয়া নদী,,,5.61
-550801015,Moyur River,,,1.11
-550823452,Moyur River,,,0.87
-553615466,Bank River Jamuna,Bank River Jamuna,Bank River Jamuna,0.36
 553617232,Brahmaputra,Brahmaputra,ব্রহ্মপুত্র,26.14
-553850318,Kurum River,,,13.52
-554520011,পসুর নদী,Posur River,পসুর নদী,75.17
-554688503,Vola river,,,14.37
-554944927,Bhairab River,,,7.17
-554955620,Barashiya Nodi,,,3.8
-556101737,Kholpetua River,,,42.73
-556252387,Kulik River,,,4.68
-557271270,কপোতাক্ষ নদ,Kopotakkho River,কপোতাক্ষ নদ,66.7
-558424432,কপোতাক্ষ নদ,Kopotakkho River,কপোতাক্ষ নদ,3.59
-558442294,হরিহর নদী,Harihar River,,30.44
-561114765,Nagri River,,,18.92
-562551830,Puraton Brahmaputra River,,,8.98
-563404323,নরসুন্দা নদী,,,31.9
-565238794,কপোতাক্ষ নদ,Kopotakkho River,কপোতাক্ষ নদ,4.55
-566535135,কপোতাক্ষ নদ,Kopotakkho River,কপোতাক্ষ নদ,5.68
-571941847,Halhaliya river,,,6.49
-572532017,Jamuneswari River,,,5.3
-572532019,Jamuneswari River,,,2.0
-574588306,puratan Barmaputar Nodi,,,0.0
-574588307,puratan Barmaputar Nodi,,,2.01
-575195090,চিত্রা নদী,Chitra River,চিত্রা নদী,9.56
-577629714,কপোতাক্ষ নদ,Kopotakkho River,কপোতাক্ষ নদ,1.24
-580126996,putro nod,,,1.79
-582097931,Torsa river,Torsa River,তোর্ষা নদী,5.88
-583039973,Mahananda River,,,0.01
-583039974,Mahananda River,,,0.39
-583039975,Mahananda River,,,5.38
 583374581,Atrai,,,15.75
-583749092,Narad Nod,,,1.35
-583749093,Narad Nod,,,3.05
-583749094,Narod Nod,,,0.38
-584093938,Dokkhin Kajir aoular bill,,,2.71
-584374605,ভদ্রবতি নদী,Bhadrabati River,,31.87
-586516375,বংশী নদী,Bangshi River,বংশী নদী,7.22
-587363188,Dar Chira Nadi,,,7.21
-587428275,kacamatiya river,,,10.08
-588075717,গাজীখালী নদী,Gazikhali River,গাজীখালী নদী,48.17
-591296034,ইছামতি নদী,Ichhamoti River,ইছামতি নদী,7.9
-591506084,Betna River,,,1.16
-593015995,Karatoya,,,58.69
-594602921,Khakdon River,,,5.35
-595043826,Betna River,,,5.66
-596033847,বিষখালী নদী,Bishkhali,বিষখালী নদী,54.57
-596096726,Char Duyani Canal,,,1.14
-596475236,Naliyan River,,,9.39
-596479787,Shibsa river,,,0.96
-596479906,Sutarkhali Vadra River,,,3.15
-596494135,Dangmari River,,,12.74
-596711973,ঢাকি নদী,Dhaki River,,17.62
-598504773,বুড়ী তিস্তা,,,26.0
-598505341,বুড়ী তিস্তা,,,8.66
-600265455,River-117-to-118,,,0.01
-600265456,River-117-to-118,,,1.47
-600725914,Dharatana River,,,0.17
-607637590,পুরাতন ব্রহ্মপুত্র নদী,Old Brahmaputra River,পুরাতন ব্রহ্মপুত্র নদী,19.46
 607668051,রূপসা নদী,Rupsha,,12.74
-608406115,Titas River,,,21.1
-608414930,Titas River,,,5.1
-609087637,Suai River,,,48.06
 610179607,তুরাগ নদী,Turag River,তুরাগ নদী,3.78
-610877104,Jadukata River,,,2.65
-611056888,Mogra River,,,27.07
-612335016,Kandua River,,,2.91
-612335017,Patlai River,,,0.18
-612335018,Patlai River,,,2.51
-614002779,Betna River,,,12.65
-615723978,Tuiliampul,,,51.49
-616080996,Betna River,,,0.12
-616080997,Betna River,,,4.85
-617838988,Dead Canal.,,,2.9
-617838992,Ullubonneya Kata Khal,,,1.94
-619736820,Dholai River,,,0.01
-619736821,Mogra River,,,6.58
 619753781,সাঙ্গু নদী,Sangu River,সাঙ্গু নদী,4.6
-619854487,Mathavanga,,,9.89
-620228694,Digraj Canel,,,0.39
-620228698,Pakhimara Canel,,,0.52
-620228700,Putimari river,,,2.6
 622181033,,Brahmaputra River,,79.32
-622349165,puratan Barmaputar Nodi,,,0.02
-622349166,puratan Barmaputar Nodi,,,0.33
-622950338,Mogra River,,,0.03
-622950340,Mogra River,,,7.37
-623883596,Kongso River,,,64.79
-623989281,Mogra River,,,0.05
-623989282,মগরা নদী,Mogra River,মগরা নদী,1.92
-625242053,Magra River,,,11.19
-626361104,Kirtankhola River,,,0.01
-628517767,Gulishakhali,,,7.33
-628770027,Longai,,,44.98
-628944954,Gulishakhali,,,0.01
-628944955,Gulishakhali,,,2.64
-630320743,মেঘনা নদী,Meghna River,গঙ্গা নদী,98.68
+630320743,মেঘনা নদী,Meghna River,মেঘনা নদী,98.68
 630325518,Teesta,Teesta River,তিস্তা নদী,40.24
-631200493,আড়িয়াল খাঁ,,,11.66
-631213767,কীর্তনখোলা,Kirtankhola,,30.73
 631524402,সাঙ্গু নদী,Sangu River,সাঙ্গু নদী,4.81
 632121003,পশুর নদী,Poshur River,,46.11
-632121358,কাজিবাছা নদী,Kajibacha,কাজিবাছা নদী,7.8
-636908519,Dar Chira River,,,1.98
-641161207,Chotra,,,22.83
-643043083,বুড়িগঙ্গা নদী,Buriganga River,,0.01
-643043084,বুড়িগঙ্গা নদী,Buriganga River,,1.91
-643043085,বুড়িগঙ্গা নদী,Buriganga River,,0.55
-643043086,বুড়িগঙ্গা নদী,Buriganga River,,0.01
+643043083,বুড়িগঙ্গা নদী,Buriganga River,,0.01
+643043084,বুড়িগঙ্গা নদী,Buriganga River,,1.91
+643043085,বুড়িগঙ্গা নদী,Buriganga River,,0.55
+643043086,বুড়িগঙ্গা নদী,Buriganga River,,0.01
 643043087,বুড়িগঙ্গা নদী,Buriganga River,বুড়িগঙ্গা নদী,0.38
-643043088,বুড়িগঙ্গা নদী,Buriganga River,,0.02
-643043089,বুড়িগঙ্গা নদী,Buriganga River,,0.95
-643043090,বুড়িগঙ্গা নদী,Buriganga River,,0.02
-643043091,বুড়িগঙ্গা নদী,Buriganga River,,1.3
-643043092,বুড়িগঙ্গা নদী,Buriganga River,,0.01
-643043093,বুড়িগঙ্গা নদী,Buriganga River,,0.69
-643043094,বুড়িগঙ্গা নদী,Buriganga River,বুড়িগঙ্গা নদী,0.01
-643043095,বুড়িগঙ্গা নদী,Buriganga River,বুড়িগঙ্গা নদী,1.65
-644344568,Gowain,,,0.02
-644344570,Gowain,,,9.69
+643043088,বুড়িগঙ্গা নদী,Buriganga River,,0.02
+643043089,বুড়িগঙ্গা নদী,Buriganga River,,0.95
+643043090,বুড়িগঙ্গা নদী,Buriganga River,,0.02
+643043091,বুড়িগঙ্গা নদী,Buriganga River,,1.3
+643043092,বুড়িগঙ্গা নদী,Buriganga River,,0.01
+643043093,বুড়িগঙ্গা নদী,Buriganga River,,0.69
+643043094,বুড়িগঙ্গা নদী,Buriganga River,বুড়িগঙ্গা নদী,0.01
+643043095,বুড়িগঙ্গা নদী,Buriganga River,বুড়িগঙ্গা নদী,1.65
 644709634,সুরমা নদী,Surma River,সুরমা নদী,0.18
 644709637,সুরমা নদী,Surma River,সুরমা নদী,28.38
 644729563,তুরাগ নদী,Turag River,তুরাগ নদী,2.25
 644729564,তুরাগ নদী,Turag River,তুরাগ নদী,0.03
 644729567,তুরাগ নদী,Turag River,তুরাগ নদী,0.04
 644729568,তুরাগ নদী,Turag River,তুরাগ নদী,1.63
-645534657,Basheay River,,,0.04
-645534659,Basheay River,,,0.35
-645606381,Sutia River,,,0.19
-645606392,Sutia River,,,5.58
-645606400,Sutia River,,,0.01
-648324795,Sutia River,,,4.36
-648324796,Sutia River,,,0.02
-648329224,Sutia River,,,0.04
-648329225,Sutia River,,,2.39
-648339576,Sutia River,,,0.02
-648339577,Sutia River,,,2.63
-648343837,Sutia River,,,0.01
-648343838,Sutia River,,,0.93
-648635413,Ronogopaldi Nodi,,,10.7
-648635415,Tetulia River,,,18.06
-650444529,Halda river,,,0.09
-650444530,Halda river,,,2.84
-651892151,Halda River,,,2.05
-652009878,Koyra river,,,3.31
-652009894,Shalukkhali river,,,3.16
-652172284,কপোতাক্ষ নদ,Kopotakko River,,14.71
-652172292,Shakbariya River,,,10.93
-653308548,Shibsa River,,,10.54
-653438990,Morabela River,,,14.18
-653438996,Slope rive of Surma,,,0.44
-653438999,Kalni river is Surma branch,,,2.73
-653504842,Taligoan Row Road,,,0.27
 653526059,সাঙ্গু নদী,Sangu River,সাঙ্গু নদী,3.42
-653549968,Pandop River,,,6.29
-653549973,Monai River,,,3.44
 653603418,Surma river,,,12.72
-653696010,Dharail River,,,23.33
-653785585,Shakbaria River,,,10.54
-653785604,Coal River,,,8.53
-653785606,কপোতাক্ষ নদ,Kopotakko River,,14.59
-653785611,Shakbaria River,,,4.85
-653785612,Shakbaria River,,,1.92
-653785615,Hayatkhali River,,,3.54
 653920402,কর্ণফুলী নদী,Karnaphuli River,কর্ণফুলী নদী,0.05
 653920403,কর্ণফুলী নদী,Karnaphuli River,কর্ণফুলী নদী,18.81
 653944251,সাঙ্গু নদী,Sangu River,সাঙ্গু নদী,3.43
 655522211,সাঙ্গু নদী,Sangu River,সাঙ্গু নদী,29.97
-655561256,Reju Canal,,,0.1
-655561257,Reju Canal,,,0.99
-655561258,Reju Canal,,,0.05
-655561259,Reju Canal,,,2.38
-655602137,Reju Canal,Reju Canal,,10.49
-657033441,Koilag River,,,5.66
 657218553,Brahmaputra River,,,11.68
-657221638,গোমতি নদী,Gomati River,গোমতি নদী,0.28
-657221639,গোমতি নদী,Gomati River,গোমতি নদী,1.5
-657394073,ডাকুয়া নদী,Dakua River,,31.13
 657487109,,Meghna River,মেঘনা নদী,1.62
-657547208,গোমতী নদী,Gomati Riverc,গোমতী নদী,6.41
 657595519,Brahmaputra River,,,1.12
-658054205,Gomati River,,,0.05
-658076833,নরসুন্দা নদী,Norosunda River,,0.07
-658076835,নরসুন্দা নদী,Norosunda River,,10.39
 658170746,Meghna River,,,2.88
 658360774,Meghna River,,,3.41
 658360775,Meghna River,,,0.03
-658983139,Bhairab,,ভৈরব,0.04
-658983142,Bhairab,,ভৈরব,14.97
-658991229,Mathavanga,,,0.03
-658991230,মাথাভাঙ্গা,Mathavanga,,37.85
 659646473,সাঙ্গু নদী,Sangu River,সাঙ্গু নদী,23.95
-660865900,Dakatia River,Dakatia River,ডাকাতিয়া নদী,0.3
-660865903,Dakatia River,Dakatia River,ডাকাতিয়া নদী,0.07
-660865904,Dakatia River,Dakatia River,ডাকাতিয়া নদী,2.01
-660966564,কপোতাক্ষ নদ,Kopotakkho River,কপোতাক্ষ নদ,29.28
-660966565,শিবসা নদী,Shibsa River,,49.5
 661126722,,Meghna River,মেঘনা নদী,1.09
 661126723,,Meghna River,মেঘনা নদী,0.01
-661431807,Thega,,,23.61
-661437160,Khawthlangtuipui,,,16.08
 661437161,কর্ণফুলী নদী,Karnafuli River,কর্ণফুলী নদী,52.07
-661447704,Sajek River,,,87.58
-661447705,Tuiliampul,,,5.84
-661546929,Mardur,,,53.09
-661947700,Gomti River,,গোমতি নদী,49.91
-662491112,Tuiliampul,,,11.72
-665251752,Kumar River,,,3.91
-665252172,Noboganga,,,0.03
-665252173,Noboganga,,,23.42
-666921861,Larang Nadi,,,18.73
-666960674,Dona Nadi,,,5.3
-666960678,Bali Chara Nadi,,,17.29
-667699577,Prang River,,,11.99
-667844574,Um Sku,,,6.39
-667844646,Um Tyrngal,,,22.43
-667865669,Um Ryngka,,,16.52
-670731732,Vela river,,,3.85
-670731739,Darain River,,,2.31
-670731757,Kalni river,,,8.29
-670840523,halta river,,,3.91
-670840534,Holta River,,,1.7
-671138435,কুশিয়ারা নদী,Kushiyara River,,48.38
-671138439,কুশিয়ারা নদী,Kushiyara River,,13.17
-671138440,কুশিয়ারা নদী,Kushiyara River,,13.29
-674084137,কুশিয়ারা নদী,Kushiyara River,,6.36
-679432261,বুড়ী তিস্তা নদী,,,4.57
-679437268,বুড়ী তিস্তা,,,2.36
-679440312,বুড়ী তিস্তা,,,2.83
-679468505,বুড়ী তিস্তা,,,10.89
-682309725,ইছামতি,Ichamati,,16.42
-682649405,নাউতারা নদী,,,14.04
-682651437,কুমলাই নদী,,,11.04
+671138435,কুশিয়ারা নদী,Kushiyara River,,48.38
+671138439,কুশিয়ারা নদী,Kushiyara River,,13.17
+671138440,কুশিয়ারা নদী,Kushiyara River,,13.29
+674084137,কুশিয়ারা নদী,Kushiyara River,,6.36
 684819155,মেঘনা নদী,Meghna River,মেঘনা নদী,8.34
 684920517,মেঘনা নদী,Meghna River,মেঘনা নদী,6.16
 684921446,মেঘনা নদী,Meghna River,মেঘনা নদী,0.21
@@ -537,326 +105,50 @@ osm_id,name,name_en,name_bn,length_km
 685058530,পদ্মা,Padma,পদ্মা,14.03
 685060015,পদ্মা,Padma,পদ্মা,11.73
 685430035,মেঘনা নদী,Meghna River,মেঘনা নদী,11.88
-685928768,ফেনী নদী,Feni River,,11.13
-685928769,ফেনী নদী,Feni River,,11.18
-685982846,ফেনী নদী,Feni River,,19.99
-685982857,ফেনী নদী,Feni River,,17.79
-685982859,ফেনী নদী,Feni River,,12.85
-686117776,ফেনী নদী,Feni River,,3.2
-686261115,Ichamati,Ichamati River,ইছামতী নদী,1.75
-686626291,বায়সা খাল,,,1.51
-687301881,বায়সা খাল,,,4.03
-687313911,বায়সা খাল,,,0.76
-687330488,Baysha Khal,,,0.84
-687330489,Baysha Khal,,,1.21
-687541579,kachalong River,,,86.47
-687711672,Baysha Khal,,,0.01
-687905534,Katakhali River কাটাখালী নদী,Katakhali River,,9.33
-688301463,বুড়ী তিস্তা,,,7.33
-689259855,Dakatia River,,,1.95
-690311506,দুধকুমার নদী,,,4.03
-693925112,Pian River,,,13.16
-698312548,kacamatiya river,,,0.06
-698312549,kacamatiya river,,,1.18
-700022094,Magra River,,,0.51
-700090605,Magra River,,,0.03
-700090606,Magra River,,,2.98
-701286167,Barashiya Nodi,,,0.01
-701286168,Barashiya Nodi,,,0.13
-704357499,নাগর নদী,Nagor River,নাগর নদী,50.93
-704723665,নাগর নদী,Nagor River,নাগর নদী,53.68
-704837249,বুড়ী তিস্তা,,,0.01
-704837250,বুড়ী তিস্তা,,,0.04
-704838157,বুড়ী তিস্তা,,,2.51
-705097948,বুড়ী তিস্তা,,,0.01
-705899808,বুড়ী তিস্তা,,,0.03
-705899809,বুড়ী তিস্তা,,,3.28
-706349956,বুড়ী তিস্তা,,,2.47
-706349957,বুড়ী তিস্তা,,,0.05
-707977301,সিংহারা নদী,,,9.99
-707977302,সিংহারা নদী,,,0.04
-707977303,সিংহারা নদী,,,0.99
-708015945,বুড়ী তিস্তা,,,0.15
-708015947,বুড়ী তিস্তা,,,0.01
-708015948,বুড়ী তিস্তা,,,0.11
-708227698,বুড়ী তিস্তা,,,0.03
-708227699,বুড়ী তিস্তা,,,1.08
-708246021,নাগর নদী,Nagor River,নাগর নদী,11.86
-709144582,নাউতারা নদী,,,0.03
-709144583,নাউতারা নদী,,,0.72
-711291394,Twain Khal,,,17.03
-715266794,Hari River,,,0.24
-715266795,Hari River,,,5.46
-715290352,Gowain,,,0.13
-715290353,Gowain,,,9.63
-716026823,আড়িয়াল খাঁ নদ,Arial Khan River,আড়িয়াল খাঁ নদ,114.52
-718247160,Jinjiram River,,,0.09
-720421033,Noboganga,,,2.68
-720421034,Noboganga,,,0.07
-722862311,বুড়িগঙ্গা নদী,Buriganga River,বুড়িগঙ্গা নদী,29.03
-723745214,বংশী নদী,bongshai river,বংশী নদী,0.05
-723745215,বংশী নদী,bongshai river,বংশী নদী,11.43
-723940307,বংশী নদী,bongshai river,বংশী নদী,2.14
+722862311,বুড়িগঙ্গা নদী,Buriganga River,বুড়িগঙ্গা নদী,29.03
 724662743,Dhaleswari River,,,0.01
 724662744,Dhaleswari River,,,6.63
 724690221,Dhaleswari River,,,0.05
 724690222,Dhaleswari River,,,3.21
-725310519,River#KILLA,,,0.37
-725311215,River#KILLA,,,0.4
-725311216,River#KILLA,,,0.35
-725311517,River#KILLA,,,0.52
-725311721,River#KILLA,,,0.87
 727010263,Dhaleswari River,,,0.97
 727010264,Dhaleswari River,,,0.01
-727076598,Louhojong,,,0.08
-727076599,Louhojong,,,14.42
-727209047,Gomti River,,গোমতি নদী,0.01
-727209048,Gomti River,,গোমতি নদী,16.38
-727369396,কপোতাক্ষ নদ,Kopotakkho River,কপোতাক্ষ নদ,7.05
-727387096,নবগঙ্গা নদী,Naboganga River,নবগঙ্গা নদী,5.08
-727402501,হরিহর নদী,Harihar River,,0.09
-729019670,ফেনী নদী,Feni River,,4.44
-729797631,নরসুন্দা নদী,,,41.5
-740962318,Dundumia,,,1.91
-745010048,Gumra Nadi,,,10.78
 746281026,পশুর নদী,Poshur River,,11.31
-748979433,Rhoykong,,,6.87
-749059432,Um Sku,,,0.94
-749377594,Chandana,,,86.48
-751313521,Gomati River,,,1.05
-751313522,গোমতি নদী,Gomati River,গোমতি নদী,5.87
-751664755,Bangladesh - India,,বাংলাদেশ - ভারত,5.29
-751739332,Ichamati,Ichamati River,ইছামতী নদী,26.61
-752305853,Ichamati,Ichamati River,ইছামতী নদী,4.42
-752686172,Bangladesh - India,,বাংলাদেশ - ভারত,2.24
 753070500,সুরমা নদী,Surma River,সুরমা নদী,55.69
-756867297,পুরাতন ব্রহ্মপুত্র নদী,Old Brahmaputra River,পুরাতন ব্রহ্মপুত্র নদী,0.09
-757730106,cannel,,,5.41
-759630564,Shakbaria River,,,0.02
-759630565,Shakbaria River,,,0.18
-780168130,ফেনী নদী,Feni River,,0.34
-780168132,ফেনী নদী,Feni River,,1.02
-780168133,ফেনী নদী,Feni River,,8.09
-791120078,বাকখালী নদী,Bakkhali River,,11.38
-793541010,নতুন খাল,,নতুন খাল,0.79
-798808353,Arial Kha River,,,9.49
-804767907,ফেনী নদী,Feni River,,5.12
-804767908,ফেনী নদী,Feni River,,16.23
-806679513,Gangadhar,,,4.57
-807378710,ভুলুয়া নদী,Vulua River,ভুলুয়া নদী,29.56
-807949528,Ichamati,Ichamati River,ইছামতী নদী,7.84
-807950195,Gangadhar,,,14.2
-807950197,দুধকুমার নদী,Torsa River,তোর্ষা নদী,1.02
-808258383,Gangadhar,,,5.07
-808462352,Polashtoli bridge,,,0.15
-808759090,Gangadhar,,,1.51
 826826931,Teesta,Teesta River,তিস্তা নদী,13.52
-827551086,Pāgla Nadi,,,22.7
-835196397,ডাকাতিয়া নদী,Dakatia River,,9.65
-853723186,বংশী নদী,Bongshi River,বংশী নদী,20.18
-865403991,সুগন্ধা,Sugandha,,18.08
-892113217,ইছামতি নদী,Ichamati River,ইছামতি নদী,8.69
-892114082,কার্তিকপুর-জয়পাড়া খাল,Kartikpur-Joypara Khal,,1.84
-905736784,Dar Chira Nadi,,,0.03
-905736785,Dar Chira Nadi,,,1.32
-907212974,Ichamati,Ichamati River,ইছামতী নদী,3.59
-907243839,Shalukkhali river,,,0.02
-907243840,Shalukkhali river,,,0.04
-907651796,নতুন খাল,,,5.21
-907651797,নতুন খাল,,,0.05
-908091551,মেঘনা নদী,Meghna River,গঙ্গা নদী,24.72
+908091551,মেঘনা নদী,Meghna River,মেঘনা নদী,24.72
 908097764,পশুর নদী,Poshur River,,0.12
-908097768,শিবসা নদী,Harihar River,,60.71
-908100357,Kumarir Chara,,,26.51
-908102928,কপোতাক্ষ নদ,Kopotakko River,,8.79
-908102930,Kholpetua River,,,25.13
-908146361,Ariyal Kha River,,,31.27
-908263643,ঝিনাই নদী ও বংশী নদী,Jinhai River & Banshi River,ঝিনাই নদী ও বংশী নদী,54.58
 908393516,বলেশ্বরী নদী,Boleshwary River,বলেশ্বরী নদী,33.27
 910356830,কর্ণফুলী নদী,Karnaphuli River,কর্ণফুলী নদী,0.06
 910356831,কর্ণফুলী নদী,Karnaphuli River,কর্ণফুলী নদী,6.82
 917252450,যমুনা নদী,Jamuna River,যমুনা নদী,43.91
 917252451,যমুনা নদী,Jamuna River,,0.02
-922040883,CHIKNAI,,,30.97
 928996321,,Brahmaputra River,,8.7
+928996328,শীতলক্ষ্যা নদী,Shitalakkhya River,শীতলক্ষ্যা নদী,34.97
+928996331,শীতলক্ষ্যা নদী,Shitalakkhya River,শীতলক্ষ্যা নদী,21.66
 929186911,ধলেশ্বরী নদী,Dhaleshwari River,ধলেশ্বরী নদী,33.44
 929186912,ধলেশ্বরী নদী,Dhaleshwari River,ধলেশ্বরী নদী,28.19
 929186913,ধলেশ্বরী নদী,Dhaleshwari River,ধলেশ্বরী নদী,13.48
-929214029,বড়াল নদী,Boral River,বড়াল নদী,19.27
 929230691,ব্রহ্মপুত্র,Brahmaputra River,,6.97
-929621099,Golacipa River,,গলাচিপা নদী,17.29
-937450660,ডাকাতিয়া নদী,Dakatia River,,13.23
-943924893,Mrigi River,,মৃগী নদী,0.16
-943929597,Mrigi River,,মৃগী নদী,0.15
-943929598,Mrigi River,,মৃগী নদী,0.09
-947567764,Andharmanick River,,,2.7
-952248764,Dar Chira Nadi,,,9.98
-952248765,Dar Chira Nadi,,,0.03
-953500746,Golacipa River,,,23.57
-953500747,Andharmanick River,,,1.87
-965432936,Vola river,,,0.19
-965447430,কপোতাক্ষ নদ,Kopotakkho River,কপোতাক্ষ নদ,46.06
-971660764,Shibsa River,,,1.31
-975084226,Mathavanga,,,17.07
-983625159,River-78-103-104,,,0.3
-983625160,River-78-103-104,,,0.02
-983662823,Khakdon River,,,3.56
-983662824,বিষখালী নদী,Bishkhali,বিষখালী নদী,19.05
-983700983,কাজিবাছা নদী,Kajibacha,কাজিবাছা নদী,5.69
-983700992,কাজিবাছা নদী,Kajibacha,কাজিবাছা নদী,5.34
-983700994,কাজিবাছা নদী,Kajibacha,কাজিবাছা নদী,6.23
 986777534,পশুর নদী,Poshur River,,7.87
-986781765,Vhadra River,,,2.57
-986790697,Atharobanki River,,,19.42
-986796027,চিত্রা নদী,,,32.65
-1011164552,ঘাঘট নদী,Ghaghot River,ঘাঘট নদী,1.56
-1027691507,পাটনাই নদী,Patnai River,পাটনাই নদী,13.94
 1030338943,Ganga,Ganges,গঙ্গা নদী,22.97
-1030878141,Barahiguni River,,,5.39
-1031097048,বোয়ালজুরি নদী,Boaljuri River,বোয়ালজুরি নদী,12.45
-1031097909,কচুয়া নদী,Kochua River,কচুয়া নদী,8.71
 1043847381,Dhaleswari,,,30.25
-1044134227,Tangon,,,1.19
-1054088884,আঠারোবাকি নদী,Atharobaki River,,0.14
-1054088885,Atharobaki River,,,0.01
-1054088890,Atharobaki River,,,13.01
-1054976424,Bongshai River,,,13.54
-1062823068,Dalaucha,,,11.03
-1065449519,Arial Kha River,,,2.78
-1065449520,Arial Kha River,,,0.01
-1065588378,কার্তিকপুর-জয়পাড়া খাল,Kartikpur-Joypara Khal,,0.63
-1068121659,ইছামতি নদী,Ichamati River,ইছামতি নদী,0.7
-1072238952,atharobaki river,,,6.23
 1072292567,তুরাগ নদী,Turag River,তুরাগ নদী,12.8
-1073355349,Pian River,,,1.73
-1074693799,Goneshwari River,,,31.01
-1075922815,Monai River,,,2.5
-1075922816,Monai River,,,0.01
-1075922817,Monai River,,,0.01
-1075922818,Monai River,,,0.01
-1076221208,কপোতাক্ষ নদ,Kopotakko River,,7.19
 1076997905,মেঘনা নদী,Meghna River,মেঘনা নদী,7.85
 1076997922,মেঘনা নদী,Meghna River,মেঘনা নদী,8.11
 1076997923,মেঘনা নদী,Meghna River,মেঘনা নদী,16.97
 1076997938,মেঘনা নদী,Meghna River,মেঘনা নদী,5.08
 1076997939,মেঘনা নদী,Meghna River,মেঘনা নদী,2.84
-1077202876,ফেনী নদী,Feni River,,12.23
 1077285677,পদ্মা,Padma,পদ্মা,7.14
 1077285678,পদ্মা,Padma,পদ্মা,7.21
-1081747418,Atharobaki River,,,9.82
-1081747419,Atharobaki River,,,0.01
-1083169438,riviere,,,0.6
-1083169439,riviere,,,0.43
-1083169440,riviere,,,0.3
-1083169441,riviere,,,0.1
-1083169442,riviere,,,1.44
-1083169443,riviere,,,0.46
-1083747794,riviere,,,0.06
-1083747795,riviere,,,0.36
-1083747796,riviere,,,2.26
-1083889277,riviere,,,0.38
-1083889280,riviere,,,0.49
-1090863352,Dona Nadi,,,2.46
-1090863353,Dona Nadi,,,4.39
-1093393532,Barahiguni River,,,0.25
-1094079732,Baysha Khal,,,0.11
-1095114618,Gachua River,,গাছুয়া নদী,2.34
-1095114619,Gachua River,,গাছুয়া নদী,0.01
 1096046934,সাঙ্গু নদী,Sangu River,সাঙ্গু নদী,33.97
 1096046935,সাঙ্গু নদী,Sangu River,সাঙ্গু নদী,21.24
 1096046936,সাঙ্গু নদী,Sangu River,সাঙ্গু নদী,14.99
-1098171426,ডাকাতিয়া নদী,Dakatia River,,7.68
-1101868396,কার্জন,Curzon,,2.96
-1105037518,শিবসা নদী,Shibsa River,,0.03
-1108160369,Kahua River,,,7.26
-1117792951,Aymon River,,আয়মন নদী,8.09
-1124064078,Sumli,,,1.72
-1135046745,Feni River,,,14.46
 1176124391,সাঙ্গু নদী,Sangu River,সাঙ্গু নদী,0.77
-1182293744,Old khuwai River,,,2.28
-1188106949,Old Khuwai River,,,0.96
-1188108322,old khuwai,,,1.99
-1189150878,Hatishala,,,0.85
-1192245123,Smaal River,,,3.75
-1204644774,Moyur River,,,0.46
-1207764963,Chengi River,,চেঙ্গী নদী,12.89
-1223242401,နတ်မြစ်,Naf River,,55.82
-1224760348,বুড়ী তিস্তা নদী,,,21.74
-1229513554,Mahananda,,,27.01
-1238279157,কুমার নদ,Kumar Nod,কুমার নদ,26.12
-1238279158,কুমার নদ,Kumar Nod,কুমার নদ,0.01
 1262235705,ব্রহ্মপুত্র,Brahmaputra River,,6.89
 1262235706,ব্রহ্মপুত্র,Brahmaputra River,,0.01
-1267582371,টেপুর খাল,,,2.4
-1267584025,ইছামতি নদী,Ichhamoti River,ইছামতি নদী,8.21
-1285451972,ডাকাতিয়া নদী,,,0.56
-1291644957,Sonai river,,,13.92
-1291648081,Sonai River,,,1.43
-1298192914,ঘাঘট নদী,Ghaghot River,ঘাঘট নদী,7.37
-1298272261,ভদ্রবতি নদী,Bhadrabati River,,26.71
-1298273719,ভদ্রবতি নদী,Bhadrabati River,,5.41
-1298273720,ভদ্রবতি নদী,Bhadrabati River,,1.2
-1298273721,ভদ্রবতি নদী,Bhadrabati River,,4.77
-1311684214,Louhajang River,,,1.02
-1311684215,Louhajang River,,,0.1
-1312787148,Kahua River,,,2.69
-1313053498,মাইনি নদী,Myinee River,,8.72
-1313422271,Ichamoti River,,,3.01
-1336024981,গোহালা নদী,Gohala River,গোহালা নদী,24.91
-1336745254,Chandana,,,14.76
-1350748277,Manu,,,6.1
-1364689859,করতোয়া নদী,,,2.29
-1364689860,করতোয়া নদী,,,0.01
-1390735113,Narod Nod,,,5.76
-1390735114,Narod Nod,,,0.28
-1390735115,Narod Nod,,,0.01
-1390735116,Narod Nod,,,8.64
-1390735117,Narod Nod,,,14.04
-1390735118,Narod Nod,,,4.12
-1390735119,Narod Nod,,,3.75
-1390735120,Hoja River,,,3.92
-1396825325,বেগবতী নদী,,,11.65
 1410444322,Teesta River,Teesta River,তিস্তা নদী,2.6
 1410444323,Teesta,Teesta River,তিস্তা নদী,15.94
 1410446800,Teesta,,,7.12
-1410472261,খুবজিপুর নদী (আত্রাইয়ের শাখা),,,3.79
-1411085707,Gumani River,,,11.43
-1411085708,Gumani River,,,5.39
-1411085709,Gumani River,,,0.01
-1414285357,দুধকুমার নদী,Torsa River,তোর্ষা নদী,1.1
-1420118020,ঘাঘট নদী,Ghaghot River,ঘাঘট নদী,4.18
-1423091515,কপোতাক্ষ নদ,Kopotakkho River,কপোতাক্ষ নদ,0.53
 1426189152,কর্ণফুলী নদী,Karnafuli River,কর্ণফুলী নদী,11.89
-1436190517,ফেনী নদী,Feni River,,1.54
-1436698803,Gumani River,,,33.07
-1460426805,ইছামতি নদী,Ichhamoti River,ইছামতি নদী,2.78
 1471899257,বলেশ্বরী নদী,Boleshwary River,বলেশ্বরী নদী,19.21
-1472200998,আড়িয়াল খাঁ নদ,Arial Khan River,আড়িয়াল খাঁ নদ,24.4
-1482387734,Twain Khal,,,6.38
-1482387735,Twain Khal,,,55.09
-1482387736,Twain Khal,,,1.74
-1482775862,পাথরাজ নদী,,,2.52
-1482775863,পাথরাজ নদী,,,0.02
-1482780308,ঝিনাইকুঁড়ি নদী,,"বােদা, পঞ্চগড় ৫০১০, রংপুর বিভাগ, বাংলাদেশ",0.49
-1490304382,Dholai River,,,1.6
-1491252147,Goneshwari River,,,1.21
-1491252148,Nitai Someshwari River,,,13.46
-1493579415,Hoja River,,,21.71
-1493579418,Hoja River,,,19.84
-1493579419,Hoja River,,,1.11
-1493579422,Hoja River,,,5.88
-1493604405,Hoja River,,,0.15
-1493604406,Hoja River,,,4.47
-1524187996,Dharail River,,,2.1
-1529765506,পারুলী নদী,Paruli River,পারুলী নদী,0.01
-1529765507,পারুলী নদী,Paruli River,পারুলী নদী,1.27
-1529765508,পারুলী নদী,Paruli River,পারুলী নদী,0.01
-1529765509,পারুলী নদী,Paruli River,পারুলী নদী,2.35
-1533263295,ডাকাতিয়া নদী,Dakatia River,,38.16
-1533263296,ডাকাতিয়া নদী,Dakatia River,,3.82
-1536774264,saldo river,,,0.01
-1536774265,saldo river,,,3.49
-1556538034,Pian River,,,4.15
-1556740633,ইছামতি নদী,Ichhamoti River,ইছামতি নদী,2.21
-1561350571,Hisna River,,,13.7
 1563083730,Padma,Padma,পদ্মা,1.23

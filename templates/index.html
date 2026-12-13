@@ -28,14 +28,14 @@
           <input type="checkbox" data-cls="{{ layer.key }}" checked>
           <span class="sw" style="background: {{ layer.colour }}; height: {{ layer.width }}px"></span>
           <span>{{ layer.label }}</span>
-          <span class="cnt">{{ "{:,}".format(layer.count) }}</span>
+          <span class="cnt">{{ layer.count | comma }}</span>
         </label>
         {% endfor %}
         <div class="sep"></div>
         <label class="row">
           <input type="checkbox" id="named-only">
           <span>Named only</span>
-          <span class="cnt">{{ "{:,}".format(named) }}</span>
+          <span class="cnt">{{ named | comma }}</span>
         </label>
         <p class="note">Rivers with no name in OpenStreetMap are drawn fainter.</p>
       </div>
@@ -59,7 +59,7 @@
       <p class="eyebrow">Selected river</p>
       <h2>No river selected</h2>
       <p>Search for a name, or click a line on the map, to see its details here.</p>
-      <div class="callout">{{ "{:,}".format(total) }} OpenStreetMap river line features are shown, {{ "{:,}".format(named) }} of them named. Each feature is one mapped line, not a complete river.</div>
+      <div class="callout">{{ total | comma }} OpenStreetMap river line features are shown, {{ named | comma }} of them named. Each feature is one mapped line, not a complete river.</div>
       <div class="fields">
         {% for label in ["Type", "Name (Bangla)", "Name (English)", "Length of this feature", "OSM way", "Source"] %}
           {{ field(label) }}

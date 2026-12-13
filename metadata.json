@@ -1,0 +1,5 @@
+{
+  "name": "Dying Rivers Map",
+  "description": "Interactive map of 15 major rivers of Bangladesh using OpenStreetMap waterway data and Natural Earth boundaries.",
+  "requestFramePermissions": []
+}

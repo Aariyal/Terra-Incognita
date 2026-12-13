@@ -231,6 +231,7 @@ def _etag_response(body, mimetype, etag, gz=None, cache="no-cache"):
 def create_app():
     app = Flask(__name__)
     app.json.ensure_ascii = False  # keep Bangla readable in JSON responses
+    app.template_filter("comma")(lambda n: f"{n:,}")
 
     store = load_waterways()
     geojson_bytes = json.dumps({"type": "FeatureCollection", "features": store["features"]},
