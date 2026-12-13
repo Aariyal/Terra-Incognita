@@ -92,7 +92,19 @@ function riverIdForNames(names) {
 
 function readRecordedMetrics() {
   if (!fs.existsSync(METRICS_FILE)) {
-    return { recorded: false, comparison_start: null, comparison_end: null, baseline_period: null, recent_period: null, recorded_at: null, rivers: {} };
+    return {
+      recorded: false,
+      comparison_start: null,
+      comparison_end: null,
+      baseline_period: null,
+      recent_period: null,
+      phase_matched: true,
+      season_warning: false,
+      season_warning_message: null,
+      methodology: null,
+      recorded_at: null,
+      rivers: {},
+    };
   }
   const raw = JSON.parse(fs.readFileSync(METRICS_FILE, "utf-8"));
   const list = Array.isArray(raw) ? raw : (raw.rivers || []);
@@ -106,6 +118,10 @@ function readRecordedMetrics() {
     comparison_end: Array.isArray(raw) ? null : (raw.comparison_end || null),
     baseline_period: Array.isArray(raw) ? null : (raw.baseline_period || null),
     recent_period: Array.isArray(raw) ? null : (raw.recent_period || null),
+    phase_matched: Array.isArray(raw) ? true : Boolean(raw.phase_matched ?? true),
+    season_warning: Array.isArray(raw) ? false : Boolean(raw.season_warning),
+    season_warning_message: Array.isArray(raw) ? null : (raw.season_warning_message || null),
+    methodology: Array.isArray(raw) ? null : (raw.methodology || null),
     recorded_at: fs.statSync(METRICS_FILE).mtime.toISOString(),
     rivers,
   };

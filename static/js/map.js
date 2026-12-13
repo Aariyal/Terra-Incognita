@@ -125,43 +125,86 @@
     if (v === null || v === undefined) return "";
     return (v > 0 ? "+" : "") + v + "%";
   }
+  function fmtSigned(v, digits) {
+    if (v === null || v === undefined) return "";
+    var n = Number(v);
+    return (n > 0 ? "+" : "") + n.toFixed(digits);
+  }
   function fmtIsoShort(iso) {
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
     return m ? (m[3] + "/" + m[2] + "/" + m[1]) : (iso || "");
   }
+  function fmtIsoCompact(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+    return m ? (m[3] + "/" + m[2] + "/" + m[1].slice(2)) : (iso || "");
+  }
   function fillSatellite(view, riverId) {
     var m = riverId && satelliteMetrics.rivers ? satelliteMetrics.rivers[riverId] : null;
+    var noteEl = $('[data-f="sat_note"]', view);
     if (!m) {
       setField(view, "sat_period", "");
       setField(view, "sat_ndti", "");
       setField(view, "sat_area", "");
       setField(view, "sat_drying", "");
-      var noteEl = $('[data-f="sat_note"]', view);
       if (noteEl) {
+        noteEl.classList.remove("warn");
         noteEl.textContent = satelliteMetrics.recorded
           ? "No satellite record matched this river."
-          : "Select Comparison Years and click Run to record satellite metrics.";
+          : "Select dry-season Comparison Years (Nov–Feb) and click Run to record satellite metrics.";
       }
       return;
     }
     var p = m["1_pollution"] || {}, s = m["2_shrinking"] || {}, d = m["3_drying"] || {};
-    var periodTxt = (satelliteMetrics.comparison_start && satelliteMetrics.comparison_end)
-      ? (fmtIsoShort(satelliteMetrics.comparison_start) + " – " + fmtIsoShort(satelliteMetrics.comparison_end))
-      : "Recorded";
-    setField(view, "sat_period", periodTxt);
-    var ndtiTxt = (p.baseline_ndti != null && p.recent_ndti != null)
-      ? (p.baseline_ndti + " → " + p.recent_ndti + (p.ndti_change_pct != null ? " (" + fmtPct(p.ndti_change_pct) + ")" : ""))
-      : "";
+    var bp = m.baseline_window || satelliteMetrics.baseline_period;
+    var rp = m.recent_window || satelliteMetrics.recent_period;
+    var periodTxt = "";
+    if (bp && rp) {
+      periodTxt = fmtIsoCompact(bp[0]) + "–" + fmtIsoCompact(bp[1]) + " vs " + fmtIsoCompact(rp[0]) + "–" + fmtIsoCompact(rp[1]);
+    } else if (satelliteMetrics.comparison_start && satelliteMetrics.comparison_end) {
+      periodTxt = fmtIsoShort(satelliteMetrics.comparison_start) + " – " + fmtIsoShort(satelliteMetrics.comparison_end);
+    }
+    setField(view, "sat_period", periodTxt || "Recorded");
+
+    var ndtiTxt = "";
+    if (p.baseline_ndti != null && p.recent_ndti != null) {
+      var baseNum = Number(p.baseline_ndti), recNum = Number(p.recent_ndti);
+      var delta = p.ndti_delta != null ? Number(p.ndti_delta) : (recNum - baseNum);
+      if (p.ndti_change_pct == null || p.ndti_sign_crossed || Math.abs(baseNum) < 0.1) {
+        ndtiTxt = baseNum.toFixed(4) + " → " + recNum.toFixed(4) + " (" + fmtSigned(delta, 4) + ")";
+      } else {
+        ndtiTxt = baseNum.toFixed(4) + " → " + recNum.toFixed(4) + " (" + fmtSigned(delta, 4) + ", " + fmtPct(p.ndti_change_pct) + ")";
+      }
+    }
     setField(view, "sat_ndti", ndtiTxt);
+
     var areaTxt = (s.baseline_area_km2 != null && s.recent_area_km2 != null)
       ? (s.baseline_area_km2 + " → " + s.recent_area_km2 + " km²" + (s.water_area_change_pct != null ? " (" + fmtPct(s.water_area_change_pct) + ")" : ""))
       : "";
     setField(view, "sat_area", areaTxt);
-    var dryTxt = d.mean_seasonal_months != null ? (d.mean_seasonal_months + " months/yr") : "";
+
+    var dryTxt = "";
+    if (d.mean_seasonal_months != null) {
+      dryTxt = d.mean_seasonal_months + " mo/yr";
+      if (d.corridor_water_seasonal_months != null) {
+        dryTxt += " (corridor: " + d.corridor_water_seasonal_months + ")";
+      }
+    }
     setField(view, "sat_drying", dryTxt);
-    var noteEl2 = $('[data-f="sat_note"]', view);
-    if (noteEl2) {
-      noteEl2.textContent = "Recorded from satellite_test_data.py (" + m.name + ", " + m.scale_m + " m pixels).";
+
+    if (noteEl) {
+      if (satelliteMetrics.season_warning) {
+        noteEl.classList.add("warn");
+        noteEl.textContent = "Season warning: " +
+          (satelliteMetrics.season_warning_message || "Dates fall outside Nov–Feb dry season.") +
+          " (" + m.name + ", " + m.scale_m + " m channel mask).";
+      } else if (s.floodplain_or_seasonal_flag) {
+        noteEl.classList.add("warn");
+        noteEl.textContent = "Note: Large water-area shift at uniform " + m.scale_m +
+          " m scale may reflect seasonal water level or braiding (" + m.name + ").";
+      } else {
+        noteEl.classList.remove("warn");
+        noteEl.textContent = "Uniform " + m.scale_m + " m channel-masked analysis (" + m.name + ", water-only NDTI & JRC).";
+      }
     }
   }
 
@@ -375,6 +418,17 @@
       else if (digits.length > 2) out = digits.slice(0, 2) + "/" + digits.slice(2);
       if (el.value !== out) el.value = out;
     }
+    function isDrySeasonMs(ms) {
+      if (ms === null || ms === undefined) return true;
+      var m = new Date(ms).getUTCMonth() + 1;
+      return m === 11 || m === 12 || m === 1 || m === 2;
+    }
+    function seasonWarningFor(sMs, eMs) {
+      if ((sMs !== null && !isDrySeasonMs(sMs)) || (eMs !== null && !isDrySeasonMs(eMs))) {
+        return "Season reminder: Keep both dates in the dry season (Nov–Feb, e.g. 01/01/2023 – 30/11/2026) to avoid monsoon flooding distortion.";
+      }
+      return "";
+    }
     function publishRange() {
       window.comparisonYears = {
         start: fmtDateDMY(lastValid.start),
@@ -384,9 +438,11 @@
       };
       document.dispatchEvent(new CustomEvent("comparison-years-change", { detail: window.comparisonYears }));
     }
-    function setRangeNotice(msg, isOk) {
-      rangeBar.classList.toggle("invalid", !!msg && !isOk);
-      rangeHintEl.classList.toggle("ok", !!isOk);
+    function setRangeNotice(msg, kind) {
+      rangeBar.classList.toggle("invalid", kind === "error");
+      rangeBar.classList.toggle("warn", kind === "warn");
+      rangeHintEl.classList.toggle("ok", kind === "ok");
+      rangeHintEl.classList.toggle("warn", kind === "warn");
       if (msg) { rangeHintEl.textContent = msg; rangeHintEl.hidden = false; }
       else { rangeHintEl.hidden = true; rangeHintEl.textContent = ""; }
     }
@@ -395,18 +451,19 @@
       var sMs = sRaw.length === 10 ? parseDMY(sRaw) : null;
       var eMs = eRaw.length === 10 ? parseDMY(eRaw) : null;
       if ((sRaw.length === 10 && sMs === null) || (eRaw.length === 10 && eMs === null)) {
-        setRangeNotice("Use valid DD/MM/YYYY dates.", false);
+        setRangeNotice("Use valid DD/MM/YYYY dates.", "error");
         return false;
       }
       if ((sMs !== null && (sMs < MIN_TIME || sMs > MAX_TIME)) || (eMs !== null && (eMs < MIN_TIME || eMs > MAX_TIME))) {
-        setRangeNotice("Dates must be between 01/01/2017 and 30/11/2026.", false);
+        setRangeNotice("Dates must be between 01/01/2017 and 30/11/2026.", "error");
         return false;
       }
       if (sMs !== null && eMs !== null && sMs > eMs) {
-        setRangeNotice("Start date must be on or before end date.", false);
+        setRangeNotice("Start date must be on or before end date.", "error");
         return false;
       }
-      setRangeNotice("", false);
+      var warnMsg = seasonWarningFor(sMs, eMs);
+      setRangeNotice(warnMsg, warnMsg ? "warn" : "");
       if (sMs !== null && eMs !== null) {
         lastValid.start = sMs;
         lastValid.end = eMs;
@@ -429,7 +486,8 @@
       lastValid.end = eMs;
       rangeStartEl.value = fmtDateDMY(sMs);
       rangeEndEl.value = fmtDateDMY(eMs);
-      setRangeNotice("", false);
+      var warnMsg = seasonWarningFor(sMs, eMs);
+      setRangeNotice(warnMsg, warnMsg ? "warn" : "");
       publishRange();
     }
 
@@ -446,12 +504,12 @@
         var startISO = fmtDateISO(lastValid.start);
         var endISO = fmtDateISO(lastValid.end);
         if (startISO.slice(0, 7) === endISO.slice(0, 7)) {
-          setRangeNotice("Change months so start and end fall in different months.", false);
+          setRangeNotice("Change months so start and end fall in different months.", "error");
           return;
         }
         rangeRunBtn.disabled = true;
         rangeRunBtn.textContent = "Running…";
-        setRangeNotice("Querying Google Earth Engine…", true);
+        setRangeNotice("Querying Google Earth Engine…", "ok");
         fetch("/api/satellite/run", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -460,14 +518,21 @@
           return r.json().then(function (body) { return { ok: r.ok, body: body }; });
         }).then(function (res) {
           if (!res.ok || !res.body.ok) {
-            setRangeNotice((res.body && res.body.error) || "Failed to run satellite_test_data.py.", false);
+            setRangeNotice((res.body && res.body.error) || "Failed to run satellite_test_data.py.", "error");
             return;
           }
           satelliteMetrics = res.body;
           refreshSelectedSidebar();
-          setRangeNotice("Recorded satellite metrics for " + fmtDateDMY(lastValid.start) + " – " + fmtDateDMY(lastValid.end) + ".", true);
+          if (res.body.season_warning) {
+            setRangeNotice(
+              "Recorded with season warning: dates fall outside Nov–Feb dry season (monsoon bias possible).",
+              "warn"
+            );
+          } else {
+            setRangeNotice("Recorded dry-season metrics for " + fmtDateDMY(lastValid.start) + " – " + fmtDateDMY(lastValid.end) + ".", "ok");
+          }
         }).catch(function (err) {
-          setRangeNotice("Failed to run satellite_test_data.py: " + err.message, false);
+          setRangeNotice("Failed to run satellite_test_data.py: " + err.message, "error");
         }).finally(function () {
           rangeRunBtn.disabled = false;
           rangeRunBtn.textContent = "Run";
@@ -475,6 +540,7 @@
       });
     }
     publishRange();
+    validateLive();
   }
 
   /* ---------- layer panel ---------- */
