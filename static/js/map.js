@@ -65,12 +65,12 @@
   }
 
   function addWaterways(map) {
-    map.addSource("ww", { type: "geojson", data: ORIGIN + "/api/waterways.geojson", maxzoom: 13, tolerance: 0.4 });
+    map.addSource("ww", { type: "geojson", data: ORIGIN + "/api/waterways.geojson?v=2", maxzoom: 13, tolerance: 0.4 });
     ORDER.slice().reverse().forEach(function (key) {
       var c = BY_KEY[key], w = c.width;
       map.addLayer(lineLayer("ww-" + key, ["==", ["get", "cls"], key], {
         "line-color": c.colour,
-        "line-opacity": ["case", ["==", ["get", "named"], 1], 0.95, 0.55],
+        "line-opacity": 0.95,
         "line-width": ["interpolate", ["linear"], ["zoom"], 5, w * 0.6, 10, w * 1.4, 14, w * 3.2]
       }, c.minzoom));
     });
@@ -90,7 +90,6 @@
   /* ---------- state and DOM ---------- */
   var map = null;
   var hidden = {};          // class key -> true when switched off
-  var namedOnly = false;
   var sel = null;           // { t: "feat", p: props } or { t: "group", G: group }
   var groupCache = {};
   var statusEl = $("#status");
@@ -219,7 +218,7 @@
     if (!results.length) {
       var e = document.createElement("div");
       e.className = "empty";
-      e.textContent = "No named waterway matches “" + term + "”.";
+      e.textContent = "No named river matches “" + term + "”.";
       resultsEl.appendChild(e);
     }
     results.forEach(function (G, i) {
@@ -275,14 +274,12 @@
       var id = "ww-" + key;
       if (!map.getLayer(id)) return;
       map.setLayoutProperty(id, "visibility", hidden[key] ? "none" : "visible");
-      var f = ["==", ["get", "cls"], key];
-      map.setFilter(id, namedOnly ? ["all", f, ["==", ["get", "named"], 1]] : f);
+      map.setFilter(id, ["==", ["get", "cls"], key]);
     });
   }
   Array.prototype.forEach.call(document.querySelectorAll("input[data-cls]"), function (box) {
     box.addEventListener("change", function () { hidden[box.dataset.cls] = !box.checked; if (map) applyLayerState(); });
   });
-  $("#named-only").addEventListener("change", function (e) { namedOnly = e.target.checked; if (map) applyLayerState(); });
   $("#layers-toggle").addEventListener("click", function () {
     var body = $("#layers-body"), open = body.hidden;
     body.hidden = !open;

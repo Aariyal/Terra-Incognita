@@ -9,8 +9,8 @@
 {% block header_middle %}
   <div class="search">
     <input id="search" type="search" autocomplete="off"
-           placeholder="Search for a river, canal or stream (English or বাংলা)…"
-           aria-label="Search waterways">
+           placeholder="Search for a river (English or বাংলা)…"
+           aria-label="Search rivers">
     <div id="results" class="results" role="listbox" hidden></div>
   </div>
 {% endblock %}
@@ -21,7 +21,7 @@
     <div id="map"></div>
 
     <div class="layers">
-      <button id="layers-toggle" type="button" aria-expanded="true">Waterway layers <span id="layers-caret">▾</span></button>
+      <button id="layers-toggle" type="button" aria-expanded="true">River layer <span id="layers-caret">▾</span></button>
       <div id="layers-body" class="layers-body">
         {% for layer in layers %}
         <label class="row">
@@ -31,13 +31,7 @@
           <span class="cnt">{{ "{:,}".format(layer.count) }}</span>
         </label>
         {% endfor %}
-        <div class="sep"></div>
-        <label class="row">
-          <input type="checkbox" id="named-only">
-          <span>Named only</span>
-          <span class="cnt">{{ "{:,}".format(named) }}</span>
-        </label>
-        <p class="note">Smaller waterways appear as you zoom in. Fainter lines are unnamed.</p>
+        <p class="note">Only named river line features are shown.</p>
       </div>
     </div>
 
@@ -54,12 +48,12 @@
     </div>
   </div>
 
-  <aside aria-label="Selected waterway">
+  <aside aria-label="Selected river">
     <section id="view-empty">
-      <p class="eyebrow">Selected waterway</p>
-      <h2>No waterway selected</h2>
+      <p class="eyebrow">Selected river</p>
+      <h2>No river selected</h2>
       <p>Search for a name, or click a line on the map, to see its details here.</p>
-      <div class="callout">{{ "{:,}".format(total) }} OpenStreetMap waterway line features, {{ "{:,}".format(named) }} with a name. Each feature is one mapped line, not a complete river. Most are unnamed.</div>
+      <div class="callout">{{ "{:,}".format(total) }} named OpenStreetMap river line features are shown. Each feature is one mapped line, not a complete river.</div>
       <div class="fields">
         {% for label in ["Type", "Name (Bangla)", "Name (English)", "Length of this feature", "OSM way", "Source"] %}
           {{ field(label) }}
@@ -68,7 +62,7 @@
     </section>
 
     <section id="view-feature" hidden>
-      <p class="eyebrow">Selected waterway</p>
+      <p class="eyebrow">Selected river</p>
       <h2 data-f="title"></h2>
       <div class="callout">This is a single OpenStreetMap line feature, not a complete river.</div>
       <button class="btn" type="button" id="show-all" hidden></button>

@@ -4,8 +4,8 @@
 <main class="doc">
   <h1>About the data</h1>
 
-  <h2>Waterways</h2>
-  <p>The map shows <strong>{{ "{:,}".format(total) }}</strong> OpenStreetMap waterway line features in Bangladesh, of which <strong>{{ "{:,}".format(named) }}</strong> have a name. Each feature is one mapped line segment (an OSM way), not a complete river: a long river is usually many features.</p>
+  <h2>Rivers</h2>
+  <p>The map shows <strong>{{ "{:,}".format(total) }}</strong> named OpenStreetMap river line features in Bangladesh. Each feature is one mapped line segment (an OSM way), not a complete river: a long river is usually many features.</p>
   <table>
     <thead><tr><th>Type</th><th class="num">Features</th></tr></thead>
     <tbody>
@@ -21,7 +21,7 @@
 
   <h2>Limits</h2>
   <ul>
-    <li>Name search matches by name only; features sharing a name may be different watercourses.</li>
+    <li>Name search matches by name only; features sharing a name may belong to different rivers.</li>
     <li>OpenStreetMap coverage is uneven. A missing line does not mean a missing river.</li>
     <li>This map shows what is mapped, not whether a river is healthy or dying.</li>
   </ul>

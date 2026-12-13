@@ -22,7 +22,7 @@ import shapely
 from shapely import coverage_simplify, make_valid
 from shapely.geometry import MultiPolygon, box, mapping, shape
 
-KEEP = ["BGD", "IND", "MMR", "NPL", "BTN", "CHN"]   # ADM0_A3 codes
+KEEP = ["BGD"]   # ADM0_A3 codes
 CLIP = box(82, 15, 99, 31)                          # lon/lat, a little larger than the map bounds
 TOLERANCE = 0.0015
 

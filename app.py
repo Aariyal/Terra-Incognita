@@ -50,6 +50,8 @@ def load_waterways():
     for osm_id, cls_i, title_i, length_km, flat in raw["f"]:
         cls = classes[cls_i]
         title = titles[title_i] if title_i >= 0 else None
+        if cls != "river" or not title or not any(title):
+            continue
 
         x, y = flat[0], flat[1]
         coords = [[x / scale, y / scale]]
@@ -131,19 +133,18 @@ def create_app():
         config = {"classes": [{"key": k, "label": label, "colour": colour,
                                "width": width, "minzoom": minz}
                               for k, label, colour, width, minz in CLASSES]}
-        return render_template("index.html", layers=layers, total=total,
-                               named=store["named"], config=config)
+        return render_template("index.html", layers=layers, total=total, config=config)
 
     @app.route("/about")
     def about():
-        return render_template("about.html", total=total, named=store["named"],
+        return render_template("about.html", total=total,
                                layers=[(label, store["counts"].get(k, 0))
                                        for k, label, *_ in CLASSES])
 
     # ---- data API -------------------------------------------------------
     @app.route("/api/waterways.geojson")
     def waterways():
-        headers = {"Cache-Control": "public, max-age=3600", "Vary": "Accept-Encoding"}
+        headers = {"Cache-Control": "no-cache", "Vary": "Accept-Encoding"}
         if "gzip" in request.headers.get("Accept-Encoding", ""):
             headers["Content-Encoding"] = "gzip"
             return Response(geojson_gz, mimetype="application/geo+json", headers=headers)
